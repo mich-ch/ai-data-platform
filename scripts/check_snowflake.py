@@ -12,6 +12,18 @@ CHECKS = {
         ("Schemas visible to LOADER_ROLE", "SHOW SCHEMAS IN DATABASE ACADEMY_DB"),
         ("Grants to LOADER_ROLE", "SHOW GRANTS TO ROLE LOADER_ROLE"),
     ],
+        3: [
+        ("Rows per RAW table and batch",
+         "SELECT 'HCP_PROFILES' AS tbl, _source, _batch_id, COUNT(*) AS rows_loaded, MAX(_loaded_at) AS loaded_at "
+         "FROM ACADEMY_DB.RAW.HCP_PROFILES GROUP BY 1, 2, 3 "
+         "UNION ALL SELECT 'HCO_PROFILES', _source, _batch_id, COUNT(*), MAX(_loaded_at) "
+         "FROM ACADEMY_DB.RAW.HCO_PROFILES GROUP BY 1, 2, 3"),
+        ("Sample HCP payloads",
+         "SELECT payload:hcp_id::string, payload:name.last::string, "
+         "payload:specialties[0].description::string, payload:address.country::string "
+         "FROM ACADEMY_DB.RAW.HCP_PROFILES LIMIT 5"),
+        ("Files in the landing stage", "LIST @ACADEMY_DB.RAW.LANDING"),
+    ],
 }
 
 

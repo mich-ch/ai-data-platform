@@ -1,0 +1,96 @@
+﻿Fast-track check for day 3, generated 2026-12-20T21:27:16
+
+===== Tool versions =====
+ERROR: The term 'gh' is not recognized as the name of a cmdlet, function, script file, or operable program. Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+
+===== Git status =====
+## main...origin/main
+ M scripts/check_snowflake.py
+?? infra/04_service_users.sql
+?? infra/05_stages_tables.sql
+?? ingestion/load_file.py
+?? mock_sources/data/
+?? mock_sources/generate_data.py
+
+
+===== Recent commits =====
+4b2945c Day 2: database, schemas, roles, service user, connection module, check script
+84f1bfe Day 1: project skeleton, Python env, warehouses and resource monitor
+
+
+===== Tracked files =====
+.env.example
+.gitignore
+README.md
+ai/.gitkeep
+apps/.gitkeep
+docs/.gitkeep
+docs/checks/day-02.txt
+evaluation/.gitkeep
+infra/.gitkeep
+infra/01_warehouses.sql
+infra/02_database_schemas.sql
+infra/03_roles_grants.sql
+ingestion/.gitkeep
+ingestion/snowflake_conn.py
+mock_sources/.gitkeep
+orchestration/.gitkeep
+quality/.gitkeep
+requirements.txt
+scripts/check_day.ps1
+scripts/check_snowflake.py
+transform/.gitkeep
+
+
+===== Python packages =====
+cffi==2.1.1
+cryptography==51.0.1
+numpy==2.5.5
+pandas==3.1.2
+pip==26.3.1
+protobuf==6.33.6
+pyarrow==26.0.1
+pycparser==3.12
+python-dateutil==4.0.0
+python-dotenv==1.2.4
+pytz==2026.6
+snowflake-connector-python==5.4.0
+tomlkit==0.15.3
+tzdata==2026.6
+
+
+===== Snowflake checks =====
+python.exe : C:\Users\Minda\dev\ai-data-platform\.venv\Lib\site-packages\snowflake\connector\connection\_connection.py:144: 
+FutureWarning: enable_server_session_keep_alive_auto_detection was not set and defaults to True. In a future version, the default 
+will change to None. Please provide an explicit value: True = check for running async queries before logout (queries are 
+preserved); False/None = always send logout on close (async queries may be terminated by server). Logout behavior can also be 
+overridden with server_session_keep_alive. See the connection parameter docs for more info.
+At C:\Users\Minda\dev\ai-data-platform\scripts\check_day.ps1:19 char:41
++ ...  Section "Snowflake checks" { & $py scripts\check_snowflake.py $Day }
++                                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (C:\Users\Minda\... for more info.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  options = self.config.to_proto_options(
+
+--- Rows per RAW table and batch ---
+SELECT 'HCP_PROFILES' AS tbl, _source, _batch_id, COUNT(*) AS rows_loaded, MAX(_loaded_at) AS loaded_at FROM ACADEMY_DB.RAW.HCP_PROFILES GROUP BY 1, 2, 3 UNION ALL SELECT 'HCO_PROFILES', _source, _batch_id, COUNT(*), MAX(_loaded_at) FROM ACADEMY_DB.RAW.HCO_PROFILES GROUP BY 1, 2, 3
+TBL | _SOURCE | _BATCH_ID | ROWS_LOADED | LOADED_AT
+HCP_PROFILES | hcp_crm | e5ae3f4e241a4e38af48acb02ebb3b03 | 1096 | 2026-12-20 10:42:37.531000-08:00
+HCO_PROFILES | hco_file | d19d181b649f443291cdfd652768a1e0 | 153 | 2026-12-20 10:43:38.885000-08:00
+
+--- Sample HCP payloads ---
+SELECT payload:hcp_id::string, payload:name.last::string, payload:specialties[0].description::string, payload:address.country::string FROM ACADEMY_DB.RAW.HCP_PROFILES LIMIT 5
+PAYLOAD:HCP_ID::STRING | PAYLOAD:NAME.LAST::STRING | PAYLOAD:SPECIALTIES[0].DESCRIPTION::STRING | PAYLOAD:ADDRESS.COUNTRY::STRING
+HCP-00548 | Ioannou | Psychiatry | GR
+HCP-00553 | Davies | General Practice | GB
+HCP-00741 | Papadopoulos | Oncology | GR
+HCP-00552 | Becker | Pediatrics | de
+HCP-00661 | PÚrez | Onco. | ES
+
+--- Files in the landing stage ---
+LIST @ACADEMY_DB.RAW.LANDING
+name | size | md5 | last_modified
+landing/hco_file/d19d181b649f443291cdfd652768a1e0/batch.json.gz | 5728 | 1c55bbed73170a98b650e74e40419efe | Sun, 20 Dec 2026 18:43:39 GMT
+landing/hcp_crm/e5ae3f4e241a4e38af48acb02ebb3b03/batch.json.gz | 109968 | ab881bb88969386aa3f51119baa5937a | Sun, 20 Dec 2026 18:42:38 GMT
+

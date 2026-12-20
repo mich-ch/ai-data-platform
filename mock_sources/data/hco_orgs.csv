@@ -1,0 +1,154 @@
+hco_id,name,hco_type,parent_hco_id,address_line1,city,postal_code,country,phone,bed_count,status,updated_at
+HCO-0001,London Hospital Saint Luke,Hospital,,63 Hospital Street,London,EX1 8CS,GB,+44 64 1533224,81,ACTIVE,2026-04-30T00:00:00Z
+HCO-0002,Larissa Hospital North,Hospital,,184 University Street,Larissa,637 94,GR,+30 10 3678638,885,ACTIVE,2026-03-21T00:00:00Z
+HCO-0003,Köln Hospital St. Mary,Hospital,,98 Main Street,Köln,55940,DE,+49 68 9996414,275,ACTIVE,2026-07-13T00:00:00Z
+HCO-0004,Bologna Private Clinic Riverside,Private Clinic,HCO-0111,148 Hospital Street,Bologna,10341,IT,+39 39 2694522,,ACTIVE,2026-08-21T00:00:00Z
+HCO-0005,Birmingham University Hospital Riverside,University Hospital,,91 Hospital Street,Birmingham,VI1 9UF,GB,+44 78 5107245,354,ACTIVE,2026-05-19T00:00:00Z
+HCO-0006,Glasgow University Hospital Riverside,University Hospital,,216 Main Street,Glasgow,HB5 6IC,GB,+44 37 6279418,455,ACTIVE,2026-07-22T00:00:00Z
+HCO-0007,Leeds University Hospital Saint Luke,University Hospital,,36 Hospital Street,Leeds,XR8 4XS,GB,+44 64 7700828,761,ACTIVE,2026-03-12T00:00:00Z
+HCO-0008,Heraklion Hospital San Marco,Hospital,,221 Main Street,Heraklion,226 91,GR,+30 59 7402509,978,ACTIVE,2026-10-11T00:00:00Z
+HCO-0009,Milano Pharmacy Saint Luke,Pharmacy,,197 Park Street,Milano,14627,IT,+39 10 5418934,,ACTIVE,2026-04-02T00:00:00Z
+HCO-0010,Athens Private Clinic North,Private Clinic,,40 Park Street,Athens,288 09,GR,+30 51 9197443,,CLOSED,2026-07-05T00:00:00Z
+HCO-0011,Lyon Hospital North,Hospital,,225 University Street,Lyon,11718,FR,+33 26 3154051,993,ACTIVE,2026-03-26T00:00:00Z
+HCO-0012,Lille Pharmacy Hope,Pharmacy,,247 Hospital Street,Lille,83465,FR,+33 66 9683481,,ACTIVE,2026-05-07T00:00:00Z
+HCO-0013,Berlin Private Clinic San Marco,Private Clinic,HCO-0029,151 University Street,Berlin,39301,DE,+49 90 1987737,,ACTIVE,2026-01-17T00:00:00Z
+HCO-0014,Paris Pharmacy North,Pharmacy,,72 Station Street,Paris,38299,FR,+33 70 5076817,,ACTIVE,2026-07-28T00:00:00Z
+HCO-0015,Berlin Hospital Hope,Hospital,,91 Station Street,Berlin,67010,DE,+49 61 6692553,243,ACTIVE,2026-04-08T00:00:00Z
+HCO-0016,Heraklion University Hospital Hope,University Hospital,,47 Park Street,Heraklion,731 78,GR,+30 22 1848731,1127,ACTIVE,2026-02-17T00:00:00Z
+HCO-0017,München Medical Center Union,Medical Center,,124 Hospital Street,München,60260,DE,+49 59 5449368,,ACTIVE,2026-08-21T00:00:00Z
+HCO-0018,Toulouse Pharmacy Union,Pharmacy,,40 Hospital Street,Toulouse,43098,FR,+33 17 6261415,,ACTIVE,2026-10-27T00:00:00Z
+HCO-0019,Bilbao Pharmacy Central,Pharmacy,,15 University Street,Bilbao,12191,ES,+34 96 4946066,,ACTIVE,2026-10-19T00:00:00Z
+HCO-0020,Frankfurt Pharmacy San Marco,Pharmacy,,159 Main Street,Frankfurt,69985,DE,+49 43 4426900,,ACTIVE,2026-06-10T00:00:00Z
+HCO-0021,Köln Medical Center Central,Medical Center,,172 Park Street,Köln,75107,DE,+49 89 2677407,,ACTIVE,2026-04-20T00:00:00Z
+HCO-0022,Patras University Hospital Riverside,University Hospital,,226 Main Street,Patras,354 27,GR,+30 79 6075395,1103,CLOSED,2026-10-11T00:00:00Z
+HCO-0023,Paris University Hospital Saint Luke,University Hospital,,30 Main Street,Paris,82449,FR,+33 36 6752576,436,ACTIVE,2026-05-16T00:00:00Z
+HCO-0024,Heraklion Private Clinic San Marco,Private Clinic,,24 Station Street,Heraklion,400 52,GR,+30 91 5394880,-10,ACTIVE,2026-08-15T00:00:00Z
+HCO-0025,Heraklion Pharmacy San Marco,Pharmacy,,29 Main Street,Heraklion,280 59,GR,+30 80 3484601,,ACTIVE,2026-01-22T00:00:00Z
+HCO-0026,Marseille Hospital Riverside,Hospital,,54 Hospital Street,Marseille,15869,FR,+33 29 4971793,352,ACTIVE,2026-04-01T00:00:00Z
+HCO-0027,Madrid University Hospital Riverside,University Hospital,,201 Station Street,Madrid,34216,ES,+34 14 8896868,475,ACTIVE,2026-08-24T00:00:00Z
+HCO-0028,Marseille University Hospital North,University Hospital,,7 Hospital Street,Marseille,65414,FR,+33 54 9546409,838,ACTIVE,2026-10-02T00:00:00Z
+HCO-0029,Paris Hospital Saint Luke,Hospital,,46 University Street,Paris,40196,FR,+33 54 6262632,913,ACTIVE,2026-09-19T00:00:00Z
+HCO-0030,Napoli Pharmacy North,Pharmacy,,66 Main Street,Napoli,60883,IT,+39 56 8235969,,ACTIVE,2026-06-19T00:00:00Z
+HCO-0031,Patras Hospital Saint Luke,Hospital,,130 Park Street,Patras,656 48,GR,+30 26 4218542,881,ACTIVE,2026-07-14T00:00:00Z
+HCO-0032,Manchester Pharmacy Saint Luke,Pharmacy,,104 University Street,Manchester,AJ4 3NZ,GB,+44 84 6406444,,ACTIVE,2026-08-15T00:00:00Z
+HCO-0033,Manchester Pharmacy Union,Pharmacy,,204 Hospital Street,Manchester,VC4 8VU,GB,+44 89 6623525,,ACTIVE,2026-05-01T00:00:00Z
+HCO-0034,Birmingham University Hospital North,University Hospital,,38 Main Street,Birmingham,BH7 9YC,GB,+44 68 7953166,1198,ACTIVE,2026-07-16T00:00:00Z
+HCO-0035,Sevilla University Hospital Central,University Hospital,,168 Main Street,Sevilla,16328,ES,+34 69 1842524,1161,ACTIVE,2026-03-04T00:00:00Z
+HCO-0036,Barcelona Medical Center Riverside,Medical Center,,244 Station Street,Barcelona,98687,ES,+34 30 8963715,,ACTIVE,2026-05-07T00:00:00Z
+HCO-0037,Birmingham Pharmacy Union,Pharmacy,HCO-9999,161 Hospital Street,Birmingham,IO1 4HI,United Kingdom,+44 52 6363836,,ACTIVE,2026-02-11T00:00:00Z
+HCO-0038,München University Hospital Hope,University Hospital,,178 Hospital Street,München,31665,DE,+49 79 8816912,871,ACTIVE,2026-08-04T00:00:00Z
+HCO-0039,Bilbao Hospital Hope,Hospital,,123 Main Street,Bilbao,54668,ES,+34 79 4700025,1019,ACTIVE,2026-08-12T00:00:00Z
+HCO-0040,Madrid Medical Center Riverside,Medical Center,,172 Station Street,Madrid,27298,ES,+34 13 7610562,,ACTIVE,2026-01-14T00:00:00Z
+HCO-0041,Napoli University Hospital Union,University Hospital,,47 Main Street,Napoli,46537,IT,+39 51 6662319,796,ACTIVE,2026-08-04T00:00:00Z
+HCO-0042,Paris Medical Center San Marco,Medical Center,,192 University Street,Paris,05310,FR,+33 13 5148725,,ACTIVE,2026-01-11T00:00:00Z
+HCO-0043,Thessaloniki University Hospital Central,University Hospital,,122 Main Street,Thessaloniki,937 45,GR,+30 31 2921542,355,ACTIVE,2026-02-25T00:00:00Z
+HCO-0044,Athens Private Clinic Hope,Private Clinic,HCO-0096,102 Hospital Street,Athens,193 14,GR,+30 97 3030966,,ACTIVE,2026-10-17T00:00:00Z
+HCO-0045,Torino Pharmacy Hope,Pharmacy,,170 Park Street,Torino,18506,IT,+39 72 2770648,,ACTIVE,2026-07-05T00:00:00Z
+HCO-0046,Leeds University Hospital Hope,University Hospital,,46 University Street,Leeds,UI9 8YP,GB,+44 69 8307727,569,ACTIVE,2026-05-06T00:00:00Z
+HCO-0047,Torino Medical Center North,Medical Center,,193 Station Street,Torino,99650,IT,+39 73 6452832,,ACTIVE,2026-04-19T00:00:00Z
+HCO-0048,Marseille Private Clinic Saint Luke,Private Clinic,,226 University Street,Marseille,48083,FR,+33 20 5049282,,ACTIVE,2026-09-08T00:00:00Z
+HCO-0049,Thessaloniki Medical Center Union,Medical Center,,115 Main Street,Thessaloniki,143 63,Greece,+30 49 7191135,,ACTIVE,2026-09-29T00:00:00Z
+HCO-0050,Toulouse Pharmacy Riverside,Pharmacy,,91 Station Street,Toulouse,44431,FR,+33 34 6294016,,ACTIVE,2026-10-02T00:00:00Z
+HCO-0051,Manchester University Hospital North,University Hospital,,190 Station Street,Manchester,IX9 8TJ,GB,+44 22 4256752,626,ACTIVE,2026-04-02T00:00:00Z
+HCO-0052,Paris Pharmacy Central,Pharmacy,,71 Main Street,Paris,08427,FR,+33 23 1205779,,ACTIVE,2026-08-29T00:00:00Z
+HCO-0053,Sevilla Private Clinic Central,Private Clinic,,248 Main Street,Sevilla,47116,ES,+34 72 2242892,,ACTIVE,2026-01-28T00:00:00Z
+HCO-0054,München Pharmacy Saint Luke,Pharmacy,,22 Hospital Street,München,18699,DE,+49 89 4786401,,ACTIVE,2026-07-14T00:00:00Z
+HCO-0055,Sevilla Private Clinic Hope,Private Clinic,,79 University Street,Sevilla,90913,ES,+34 90 4540415,,ACTIVE,2026-02-11T00:00:00Z
+HCO-0056,München University Hospital St. Mary,University Hospital,,41 Main Street,München,67974,DE,+49 14 4883526,610,ACTIVE,2026-08-21T00:00:00Z
+HCO-0057,Roma Private Clinic North,Private Clinic,,109 Main Street,Roma,83242,IT,+39 19 2000560,,ACTIVE,2026-06-07T00:00:00Z
+HCO-0058,Larissa Private Clinic Union,Private Clinic,HCO-0034,32 Station Street,Larissa,464 88,GR,+30 73 8344375,,ACTIVE,2026-01-21T00:00:00Z
+HCO-0059,Valencia Pharmacy Saint Luke,Pharmacy,,7 Main Street,Valencia,39904,ES,+34 83 1674975,,ACTIVE,2026-03-31T00:00:00Z
+HCO-0060,Bilbao Medical Center Saint Luke,Medical Center,,47 University Street,Bilbao,67175,ES,+34 62 6591986,,ACTIVE,2026-02-23T00:00:00Z
+HCO-0061,Köln Medical Center Union,Medical Center,,74 Station Street,Köln,80715,DE,+49 42 6423634,,ACTIVE,2026-07-26T00:00:00Z
+HCO-0062,Athens Pharmacy Union,Pharmacy,,106 Main Street,,385 97,GR,+30 90 8416216,,ACTIVE,2026-04-15T00:00:00Z
+HCO-0063,Lille University Hospital Saint Luke,University Hospital,,113 Station Street,Lille,10932,FR,+33 49 1229419,1151,ACTIVE,2026-04-26T00:00:00Z
+HCO-0064,Napoli Hospital Central,Hospital,,128 Park Street,Napoli,84677,IT,+39 41 8663605,1148,ACTIVE,2026-04-08T00:00:00Z
+HCO-0065,Larissa University Hospital St. Mary,University Hospital,,71 Station Street,Larissa,584 04,GR,+30 48 9214801,324,ACTIVE,2026-09-05T00:00:00Z
+HCO-0066,Marseille Pharmacy Hope,Pharmacy,,117 Park Street,Marseille,33963,FR,+33 62 1732280,,ACTIVE,2026-08-31T00:00:00Z
+HCO-0067,Leeds Medical Center Central,Medical Center,,127 Main Street,Leeds,EQ9 5DO,GB,+44 22 9823994,,ACTIVE,2026-01-08T00:00:00Z
+HCO-0068,Manchester Medical Center Central,Medical Center,,20 Station Street,Manchester,ZI5 9WM,GB,+44 93 2347467,,ACTIVE,2026-10-01T00:00:00Z
+HCO-0069,Valencia Medical Center San Marco,Medical Center,,159 Main Street,Valencia,34316,ES,+34 22 2686231,,ACTIVE,2026-06-03T00:00:00Z
+HCO-0070,Milano Private Clinic San Marco,Private Clinic,,76 Park Street,Milano,56238,IT,+39 62 4020853,,ACTIVE,2026-02-10T00:00:00Z
+HCO-0071,Heraklion Pharmacy North,Pharmacy,,128 University Street,Heraklion,237 47,GR,+30 42 1157662,,ACTIVE,2026-08-27T00:00:00Z
+HCO-0072,Lille University Hospital St. Mary,University Hospital,,114 Park Street,Lille,94647,FR,+33 48 4342306,807,ACTIVE,2026-02-24T00:00:00Z
+HCO-0073,Hamburg Pharmacy Riverside,Pharmacy,,148 Park Street,Hamburg,40640,DE,+49 82 1822825,,ACTIVE,2026-09-12T00:00:00Z
+HCO-0074,Lyon Pharmacy Riverside,Pharmacy,,57 Hospital Street,Lyon,94210,FR,+33 49 8395785,,CLOSED,2026-07-06T00:00:00Z
+HCO-0075,Manchester Hospital Saint Luke,Hospital,,84 Station Street,Manchester,FG2 8LQ,GB,+44 74 5572250,356,ACTIVE,2026-09-04T00:00:00Z
+HCO-0076,Marseille Hospital Union,Hospital,,247 Main Street,Marseille,23685,FR,+33 21 7619862,48,ACTIVE,2026-03-05T00:00:00Z
+HCO-0077,Valencia Private Clinic Hope,Private Clinic,,211 Park Street,Valencia,13709,ES,+34 81 6503032,,ACTIVE,2026-04-24T00:00:00Z
+HCO-0078,London Medical Center Saint Luke,Medical Center,,167 Station Street,London,DE0 0JP,GB,+44 24 2630611,,ACTIVE,2026-10-03T00:00:00Z
+HCO-0079,Hamburg Medical Center Riverside,Medical Center,,172 University Street,Hamburg,69261,DE,+49 72 7847048,,ACTIVE,2026-05-24T00:00:00Z
+HCO-0080,Torino University Hospital Union,University Hospital,,114 Hospital Street,Torino,51585,IT,+39 17 7679674,585,ACTIVE,2026-03-04T00:00:00Z
+HCO-0081,Madrid University Hospital San Marco,University Hospital,,13 Park Street,Madrid,32931,ES,+34 80 4475523,462,ACTIVE,2026-04-30T00:00:00Z
+HCO-0082,Lyon Pharmacy San Marco,Pharmacy,,71 Hospital Street,Lyon,28421,FR,+33 94 1432519,,ACTIVE,2026-07-03T00:00:00Z
+HCO-0083,Frankfurt Private Clinic San Marco,Private Clinic,,45 Park Street,,02681,DE,+49 18 8990081,,ACTIVE,2026-07-05T00:00:00Z
+HCO-0084,Larissa Hospital Union,Hospital,,129 Hospital Street,Larissa,908 47,GR,+30 92 1522621,144,ACTIVE,2026-07-25T00:00:00Z
+HCO-0085,Madrid Medical Center Union,Medical Center,,19 Main Street,Madrid,59212,ES,+34 45 6455706,,ACTIVE,2026-11-02T00:00:00Z
+HCO-0086,Patras Medical Center Hope,Medical Center,,26 Main Street,Patras,836 73,GR,+30 62 6686328,,ACTIVE,2026-07-24T00:00:00Z
+HCO-0087,Madrid Private Clinic Hope,Private Clinic,,81 Park Street,Madrid,52711,ES,+34 20 2564141,,ACTIVE,2026-07-10T00:00:00Z
+HCO-0088,Frankfurt Hospital Riverside,Hospital,,172 Main Street,Frankfurt,65604,DE,+49 86 6242022,740,ACTIVE,2026-09-17T00:00:00Z
+HCO-0089,München Medical Center North,Medical Center,,217 Main Street,München,58514,DE,+49 83 4794319,,ACTIVE,2026-10-15T00:00:00Z
+HCO-0090,Larissa Pharmacy San Marco,Pharmacy,,156 Park Street,Larissa,024 45,GR,+30 54 1102438,,ACTIVE,2026-03-15T00:00:00Z
+HCO-0091,Heraklion Hospital Central,Hospital,,190 Main Street,Heraklion,183 66,GR,+30 68 6719285,342,ACTIVE,2026-06-16T00:00:00Z
+HCO-0092,Larissa Hospital San Marco,Hospital,,40 Hospital Street,Larissa,901 47,GR,+30 94 8113787,1014,ACTIVE,2026-08-01T00:00:00Z
+HCO-0093,Lyon Pharmacy St. Mary,Pharmacy,,89 Station Street,Lyon,14978,FR,+33 95 6174418,,CLOSED,2026-07-22T00:00:00Z
+HCO-0094,Athens Hospital North,Hospital,,78 Hospital Street,Athens,244 51,GR,+30 10 9344741,901,ACTIVE,2026-07-14T00:00:00Z
+HCO-0095,Thessaloniki Pharmacy Riverside,Pharmacy,,19 Station Street,Thessaloniki,060 71,GR,+30 50 8202195,,ACTIVE,2026-11-24T00:00:00Z
+HCO-0096,Valencia Hospital Hope,Hospital,,6 Park Street,Valencia,29751,ES,+34 65 2776088,518,ACTIVE,2026-07-25T00:00:00Z
+HCO-0097,Athens Medical Center Saint Luke,Medical Center,,191 Park Street,Athens,352 18,GR,+30 91 2913049,,ACTIVE,2026-04-10T00:00:00Z
+HCO-0098,Marseille University Hospital North,University Hospital,,27 Hospital Street,Marseille,43292,FR,+33 93 2264218,382,ACTIVE,2026-11-18T00:00:00Z
+HCO-0099,Sevilla Pharmacy Union,Pharmacy,,175 University Street,Sevilla,95527,ES,+34 18 8867190,,ACTIVE,2026-06-05T00:00:00Z
+HCO-0100,Lille Hospital Riverside,Hospital,,130 Main Street,Lille,47700,FR,+33 57 5816353,177,ACTIVE,2026-02-16T00:00:00Z
+HCO-0101,Larissa Pharmacy Hope,Pharmacy,,119 University Street,,807 93,GR,+30 51 8979730,,ACTIVE,2026-02-01T00:00:00Z
+HCO-0102,Madrid Private Clinic St. Mary,Private Clinic,,130 Hospital Street,Madrid,03778,ES,+34 76 3663319,,ACTIVE,2026-05-25T00:00:00Z
+HCO-0103,Sevilla Private Clinic San Marco,Private Clinic,,203 Park Street,Sevilla,15186,ES,+34 46 5227787,,ACTIVE,2026-11-05T00:00:00Z
+HCO-0104,Köln Hospital Central,Hospital,,235 Park Street,Köln,46291,DE,+49 49 7319630,692,ACTIVE,2026-09-27T00:00:00Z
+HCO-0105,Napoli Pharmacy Riverside,Pharmacy,,5 Park Street,Napoli,42357,IT,+39 34 4800761,,ACTIVE,2026-03-21T00:00:00Z
+HCO-0106,Torino Hospital San Marco,Hospital,HCO-9999,170 Park Street,Torino,92962,IT,+39 30 4034091,359,ACTIVE,2026-01-23T00:00:00Z
+HCO-0107,Valencia University Hospital Union,University Hospital,,157 Park Street,Valencia,73834,ES,+34 70 4255051,773,ACTIVE,2026-10-20T00:00:00Z
+HCO-0108,Sevilla Private Clinic Hope,Private Clinic,,129 University Street,Sevilla,62392,Spain,+34 42 1875431,,ACTIVE,2026-07-10T00:00:00Z
+HCO-0109,Athens Pharmacy St. Mary,Pharmacy,,73 Main Street,Athens,247 82,GR,+30 65 2538698,,ACTIVE,2026-04-24T00:00:00Z
+HCO-0110,Valencia Hospital Hope,Hospital,,14 Station Street,Valencia,85361,ES,+34 57 4767135,77,ACTIVE,2026-02-20T00:00:00Z
+HCO-0111,Birmingham University Hospital Central,University Hospital,,10 Park Street,Birmingham,PW2 7OT,GB,+44 10 2329187,58,ACTIVE,2026-03-18T00:00:00Z
+HCO-0112,Larissa Pharmacy Hope,Pharmacy,,29 Park Street,Larissa,341 03,GR,+30 63 8669093,,ACTIVE,2026-09-13T00:00:00Z
+HCO-0113,Larissa Hospital North,Hospital,,184 Hospital Street,Larissa,460 95,GR,+30 40 7988844,403,ACTIVE,2026-02-13T00:00:00Z
+HCO-0114,Patras Hospital San Marco,Hospital,,100 Station Street,Patras,065 40,GR,+30 55 2133461,726,ACTIVE,2026-11-18T00:00:00Z
+HCO-0115,Bologna Private Clinic Central,Private Clinic,,12 Park Street,Bologna,85277,IT,+39 90 4058117,,ACTIVE,2026-02-02T00:00:00Z
+HCO-0116,Leeds Hospital Saint Luke,Hospital,,52 Main Street,Leeds,ZG0 5JQ,GB,+44 60 8942330,538,CLOSED,2026-04-08T00:00:00Z
+HCO-0117,Marseille Hospital Riverside,Hospital,,70 Main Street,Marseille,56676,FR,+33 53 4134272,1036,ACTIVE,2026-07-08T00:00:00Z
+HCO-0118,Patras Hospital Hope,Hospital,,21 Station Street,,928 45,GR,+30 23 2343333,691,ACTIVE,2026-06-06T00:00:00Z
+HCO-0119,Bilbao Medical Center Central,Medical Center,,177 Station Street,Bilbao,57059,ES,+34 65 5606274,,ACTIVE,2026-01-30T00:00:00Z
+HCO-0120,Napoli Private Clinic Central,Private Clinic,,244 Main Street,Napoli,29702,IT,+39 18 4959345,,ACTIVE,2026-07-07T00:00:00Z
+HCO-0121,Toulouse Pharmacy San Marco,Pharmacy,,155 Hospital Street,Toulouse,75571,FR,+33 83 3310140,,ACTIVE,2026-07-23T00:00:00Z
+HCO-0122,Marseille University Hospital St. Mary,University Hospital,,7 Hospital Street,Marseille,78681,FR,+33 43 5366937,933,ACTIVE,2026-11-10T00:00:00Z
+HCO-0123,Toulouse University Hospital St. Mary,University Hospital,,35 Main Street,Toulouse,72715,FR,+33 95 6828829,152,ACTIVE,2026-05-29T00:00:00Z
+HCO-0124,Lyon University Hospital Riverside,University Hospital,,131 Hospital Street,Lyon,13237,FR,+33 13 7054838,1154,ACTIVE,2026-08-28T00:00:00Z
+HCO-0125,Thessaloniki Pharmacy St. Mary,Pharmacy,,17 Park Street,Thessaloniki,678 66,GR,+30 83 2237331,,ACTIVE,2026-06-12T00:00:00Z
+HCO-0126,London Medical Center Union,Medical Center,,175 University Street,London,LE8 9FY,GB,+44 26 8258130,,ACTIVE,2026-01-29T00:00:00Z
+HCO-0127,Bologna University Hospital Saint Luke,University Hospital,,43 Hospital Street,Bologna,53584,IT,+39 20 5204459,422,ACTIVE,2026-10-10T00:00:00Z
+HCO-0128,Lyon Private Clinic St. Mary,Private Clinic,,129 Hospital Street,Lyon,99229,FR,+33 87 6664316,,ACTIVE,2026-10-16T00:00:00Z
+HCO-0129,Milano Hospital San Marco,Hospital,,243 University Street,Milano,43969,IT,+39 91 1508113,1039,ACTIVE,2026-10-07T00:00:00Z
+HCO-0130,Marseille Medical Center North,Medical Center,,207 Station Street,Marseille,47102,FR,+33 66 7972975,,ACTIVE,2026-04-15T00:00:00Z
+HCO-0131,Lille University Hospital Riverside,University Hospital,,221 Park Street,Lille,56258,FR,+33 81 2781470,673,ACTIVE,2026-03-04T00:00:00Z
+HCO-0132,Toulouse University Hospital Central,University Hospital,,25 Main Street,Toulouse,46963,FR,+33 30 6493461,660,ACTIVE,2026-03-23T00:00:00Z
+HCO-0133,Bilbao Medical Center Union,Medical Center,,226 Park Street,,70168,ES,+34 68 5038756,,ACTIVE,2026-06-30T00:00:00Z
+HCO-0134,Milano Private Clinic Union,Private Clinic,,153 Station Street,Milano,48016,IT,+39 27 5437118,,ACTIVE,2026-07-26T00:00:00Z
+HCO-0135,Paris Medical Center San Marco,Medical Center,,146 University Street,Paris,35841,FR,+33 59 9460003,,ACTIVE,2026-10-09T00:00:00Z
+HCO-0136,Lille Pharmacy St. Mary,Pharmacy,,33 Main Street,Lille,65585,FR,+33 28 4339637,,ACTIVE,2026-07-25T00:00:00Z
+HCO-0137,Athens Hospital San Marco,Hospital,,36 Park Street,Athens,787 29,GR,+30 75 3345135,691,ACTIVE,2026-06-13T00:00:00Z
+HCO-0138,Hamburg Pharmacy Saint Luke,Pharmacy,,152 Park Street,Hamburg,88879,DE,+49 48 8967375,,ACTIVE,2026-07-08T00:00:00Z
+HCO-0139,Paris Medical Center Saint Luke,Medical Center,,204 Main Street,Paris,97499,FR,+33 39 1861596,,ACTIVE,2026-03-29T00:00:00Z
+HCO-0140,Larissa Medical Center Central,Medical Center,,211 Hospital Street,Larissa,091 30,GR,+30 66 6262886,,ACTIVE,2026-07-31T00:00:00Z
+HCO-0141,Manchester Medical Center Union,Medical Center,,224 Main Street,Manchester,WE8 3RK,GB,+44 94 9025733,,ACTIVE,2026-06-10T00:00:00Z
+HCO-0142,Hamburg Pharmacy Riverside,Pharmacy,,140 Park Street,Hamburg,49733,DE,+49 45 6007984,,ACTIVE,2026-06-02T00:00:00Z
+HCO-0143,Lyon Medical Center Riverside,Medical Center,,123 Park Street,Lyon,84419,FR,+33 96 7370211,,ACTIVE,2026-07-22T00:00:00Z
+HCO-0144,Lyon Private Clinic San Marco,Private Clinic,,74 Main Street,Lyon,57473,FR,+33 35 5548852,,ACTIVE,2026-05-20T00:00:00Z
+HCO-0145,Berlin Pharmacy North,Pharmacy,,63 Main Street,Berlin,83301,Germany,+49 62 6541407,,ACTIVE,2026-02-21T00:00:00Z
+HCO-0146,Manchester Hospital Central,Hospital,,105 Station Street,Manchester,PU3 4KJ,GB,+44 92 1992583,203,ACTIVE,2026-04-29T00:00:00Z
+HCO-0147,Athens University Hospital Hope,University Hospital,,226 Hospital Street,Athens,067 24,GR,+30 14 1155477,631,ACTIVE,2026-02-24T00:00:00Z
+HCO-0148,Marseille Medical Center Union,Medical Center,,228 Hospital Street,Marseille,87431,FR,+33 52 3726201,,ACTIVE,2026-05-12T00:00:00Z
+HCO-0149,Manchester Hospital Riverside,Hospital,,203 Park Street,Manchester,SV3 2TU,GB,+44 61 8175669,1075,ACTIVE,2026-07-25T00:00:00Z
+HCO-0150,London University Hospital Central,University Hospital,,123 Park Street,London,HA4 6HO,GB,+44 44 6530194,638,ACTIVE,2026-10-21T00:00:00Z
+HCO-0151,PARIS MEDICAL CENTER SAINT LUKE,Medical Center,,204 Main Street,Paris,97499,FR,+33 39 1861596,,ACTIVE,2026-03-29T00:00:00Z
+HCO-0152,LONDON MEDICAL CENTER SAINT LUKE,Medical Center,,167 Station Street,London,DE0 0JP,GB,+44 24 2630611,,ACTIVE,2026-10-03T00:00:00Z
+HCO-0153,NAPOLI UNIVERSITY HOSPITAL UNION,University Hospital,,47 Main Street,Napoli,46537,IT,+39 51 6662319,796,ACTIVE,2026-08-04T00:00:00Z
