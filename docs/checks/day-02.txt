@@ -1,0 +1,92 @@
+﻿Fast-track check for day 2, generated 2026-12-20T19:12:51
+
+===== Tool versions =====
+Python 3.13.9
+git version 2.56.1.windows.2
+1.148.0
+gh version 2.108.0 (2026-12-16)
+
+
+===== Git status =====
+## main...origin/main
+?? .env.example
+?? docs/checks/
+?? infra/02_database_schemas.sql
+?? infra/03_roles_grants.sql
+?? ingestion/snowflake_conn.py
+?? scripts/
+
+
+===== Recent commits =====
+84f1bfe Day 1: project skeleton, Python env, warehouses and resource monitor
+
+
+===== Tracked files =====
+.gitignore
+README.md
+ai/.gitkeep
+apps/.gitkeep
+docs/.gitkeep
+evaluation/.gitkeep
+infra/.gitkeep
+infra/01_warehouses.sql
+ingestion/.gitkeep
+mock_sources/.gitkeep
+orchestration/.gitkeep
+quality/.gitkeep
+requirements.txt
+transform/.gitkeep
+
+
+===== Python packages =====
+cffi==2.1.1
+cryptography==51.0.1
+numpy==2.5.5
+pandas==3.1.2
+pip==26.3.1
+protobuf==6.33.6
+pyarrow==26.0.1
+pycparser==3.12
+python-dateutil==4.0.0
+python-dotenv==1.2.4
+pytz==2026.6
+snowflake-connector-python==5.4.0
+tomlkit==0.15.3
+tzdata==2026.6
+
+
+===== Snowflake checks =====
+python.exe : C:\Users\Minda\dev\ai-data-platform\.venv\Lib\site-packages\snowflake\connector\connection\_connection.py:144: 
+FutureWarning: enable_server_session_keep_alive_auto_detection was not set and defaults to True. In a future version, the default 
+will change to None. Please provide an explicit value: True = check for running async queries before logout (queries are 
+preserved); False/None = always send logout on close (async queries may be terminated by server). Logout behavior can also be 
+overridden with server_session_keep_alive. See the connection parameter docs for more info.
+At C:\Users\Minda\dev\ai-data-platform\scripts\check_day.ps1:19 char:41
++ ...  Section "Snowflake checks" { & $py scripts\check_snowflake.py $Day }
++                                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (C:\Users\Minda\... for more info.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  options = self.config.to_proto_options(
+
+--- Session context ---
+SELECT CURRENT_USER(), CURRENT_ROLE(), CURRENT_WAREHOUSE(), CURRENT_REGION(), CURRENT_VERSION()
+CURRENT_USER() | CURRENT_ROLE() | CURRENT_WAREHOUSE() | CURRENT_REGION() | CURRENT_VERSION()
+SVC_INGEST | LOADER_ROLE | LOAD_WH | AWS_EU_CENTRAL_2 | 10.44.108
+
+--- Schemas visible to LOADER_ROLE ---
+SHOW SCHEMAS IN DATABASE ACADEMY_DB
+created_on | name | is_default | is_current | database_name | owner | comment | options | retention_time | owner_role_type | classification_profile_database | classification_profile_schema | classification_profile | object_visibility | is_nested
+2026-12-20 09:12:53.400000-08:00 | INFORMATION_SCHEMA | N | N | ACADEMY_DB |  | Views describing the contents of schemas in this database |  | 1 |  | None | None | None | None | false
+2026-12-20 08:22:51.742000-08:00 | RAW | N | N | ACADEMY_DB | SYSADMIN | Data exactly as received from sources, plus load metadata. Append-only, replayable. |  | 1 | ROLE | None | None | None | None | false
+
+--- Grants to LOADER_ROLE ---
+SHOW GRANTS TO ROLE LOADER_ROLE
+created_on | privilege | granted_on | name | granted_to | grantee_name | grant_option | granted_by
+2026-12-20 08:31:02.876000-08:00 | USAGE | DATABASE | ACADEMY_DB | ROLE | LOADER_ROLE | false | SYSADMIN
+2026-12-20 08:31:03.632000-08:00 | CREATE FILE FORMAT | SCHEMA | ACADEMY_DB.RAW | ROLE | LOADER_ROLE | false | SYSADMIN
+2026-12-20 08:31:03.655000-08:00 | CREATE STAGE | SCHEMA | ACADEMY_DB.RAW | ROLE | LOADER_ROLE | false | SYSADMIN
+2026-12-20 08:31:03.643000-08:00 | CREATE TABLE | SCHEMA | ACADEMY_DB.RAW | ROLE | LOADER_ROLE | false | SYSADMIN
+2026-12-20 08:31:03.252000-08:00 | USAGE | SCHEMA | ACADEMY_DB.RAW | ROLE | LOADER_ROLE | false | SYSADMIN
+2026-12-20 08:31:02.480000-08:00 | USAGE | WAREHOUSE | LOAD_WH | ROLE | LOADER_ROLE | false | ACCOUNTADMIN
+
