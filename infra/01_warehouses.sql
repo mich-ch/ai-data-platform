@@ -1,0 +1,48 @@
+-- infra/01_warehouses.sql
+-- Purpose: a credit budget + one warehouse per workload.
+-- Run as: ACCOUNTADMIN (resource monitors need it). Safe to re-run.
+
+USE ROLE ACCOUNTADMIN;
+
+-- 1) Budget first, so no warehouse ever exists without a cap
+CREATE RESOURCE MONITOR IF NOT EXISTS ACADEMY_RM
+  WITH CREDIT_QUOTA = 20
+       FREQUENCY = MONTHLY
+       START_TIMESTAMP = IMMEDIATELY
+  TRIGGERS
+       ON 75 PERCENT DO NOTIFY
+       ON 100 PERCENT DO SUSPEND
+       ON 110 PERCENT DO SUSPEND_IMMEDIATE;
+
+-- 2) Ingestion warehouse (Python loaders writing to RAW)
+CREATE WAREHOUSE IF NOT EXISTS LOAD_WH
+  WITH WAREHOUSE_SIZE = 'XSMALL'
+       AUTO_SUSPEND = 60
+       AUTO_RESUME = TRUE
+       INITIALLY_SUSPENDED = TRUE
+       RESOURCE_MONITOR = ACADEMY_RM
+       COMMENT = 'Ingestion: Python loaders into RAW';
+
+CREATE WAREHOUSE IF NOT EXISTS TRANSFORM_WH
+  WITH WAREHOUSE_SIZE = 'XSMALL'
+       AUTO_SUSPEND = 60
+       AUTO_RESUME = TRUE
+       INITIALLY_SUSPENDED = TRUE
+       RESOURCE_MONITOR = ACADEMY_RM
+       COMMENT = 'dbt transformations RAW → STAGING → CURATED';
+
+CREATE WAREHOUSE IF NOT EXISTS AI_WH
+  WITH WAREHOUSE_SIZE = 'XSMALL'
+       AUTO_SUSPEND = 60
+       AUTO_RESUME = TRUE
+       INITIALLY_SUSPENDED = TRUE
+       RESOURCE_MONITOR = ACADEMY_RM
+       COMMENT = 'Cortex functions, Search, Agents';
+
+CREATE WAREHOUSE IF NOT EXISTS OPS_WH
+  WITH WAREHOUSE_SIZE = 'XSMALL'
+       AUTO_SUSPEND = 60
+       AUTO_RESUME = TRUE
+       INITIALLY_SUSPENDED = TRUE
+       RESOURCE_MONITOR = ACADEMY_RM
+       COMMENT = 'DQ checks, monitoring, admin queries';
