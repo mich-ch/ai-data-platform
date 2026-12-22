@@ -1,0 +1,17 @@
+# One entry per source. Adding a source = adding an entry here (no new code if the type exists).
+sources:
+  hcp_crm:
+    type: rest_api                 # which connector to use
+    base_url: http://localhost:8000
+    endpoint: /hcps
+    page_size: 100
+    auth_env: CRM_API_KEY          # name of the env variable holding the API key (never the key itself)
+    load_mode: incremental         # only records changed since the last successful run
+    watermark_field: updated_at
+    target_table: HCP_PROFILES
+
+  hco_file:
+    type: file
+    path: mock_sources/data/hco_orgs.csv
+    load_mode: full
+    target_table: HCO_PROFILES

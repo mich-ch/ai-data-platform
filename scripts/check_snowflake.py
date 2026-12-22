@@ -24,6 +24,17 @@ CHECKS = {
          "FROM ACADEMY_DB.RAW.HCP_PROFILES LIMIT 5"),
         ("Files in the landing stage", "LIST @ACADEMY_DB.RAW.LANDING"),
     ],
+
+        4: [
+        ("Ingestion runs",
+         "SELECT source, status, rows_extracted, rows_loaded, watermark_from, watermark_to, "
+         "started_at, LEFT(error_message, 80) AS error FROM ACADEMY_DB.RAW.INGEST_LOG ORDER BY started_at"),
+        ("Rows per RAW table and source",
+         "SELECT 'HCP_PROFILES' AS tbl, _source, COUNT(*) AS rows_total, COUNT(DISTINCT _batch_id) AS batches "
+         "FROM ACADEMY_DB.RAW.HCP_PROFILES GROUP BY 1, 2 "
+         "UNION ALL SELECT 'HCO_PROFILES', _source, COUNT(*), COUNT(DISTINCT _batch_id) "
+         "FROM ACADEMY_DB.RAW.HCO_PROFILES GROUP BY 1, 2"),
+    ],
 }
 
 

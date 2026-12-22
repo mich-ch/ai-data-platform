@@ -1,5 +1,7 @@
 # Collects everything Claude needs to review a fast-track day into docs/checks/day-NN.txt
 param([Parameter(Mandatory = $true)][int]$Day)
+$env:PYTHONIOENCODING = "utf-8"
+[Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 
 $out = "docs\checks\day-{0:D2}.txt" -f $Day
 New-Item -ItemType Directory -Force (Split-Path $out) | Out-Null

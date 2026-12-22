@@ -1,2 +1,6 @@
 snowflake-connector-python[pandas]
 python-dotenv
+requests
+pyyaml
+fastapi
+uvicorn
