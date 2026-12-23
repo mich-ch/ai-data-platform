@@ -1,13 +1,15 @@
-﻿Fast-track check for day 6, generated 2026-12-23T14:20:15
+﻿Fast-track check for day 6, generated 2026-12-23T14:25:13
 
 ===== Tool versions =====
 ERROR: The term 'gh' is not recognized as the name of a cmdlet, function, script file, or operable program. Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
 
 ===== Git status =====
 ## main...origin/main
+ M transform/models/curated/dim_hco.sql
 
 
 ===== Recent commits =====
+b157163 Day 6: re-run report after dbt build
 f29795a Day 6: curated dims, links, duplicate candidates, DQ status and tests
 cecc688 Day 5: dbt project, SVC_TRANSFORM, seeds, staging models and tests
 e0c682d Remove accidental .env copy; ignore all .env variants
@@ -190,8 +192,12 @@ hcp_duplicate_candidates | 28
 
 --- DQ status per table [transform] ---
 SELECT 'dim_hcp' AS tbl, dq_status, COUNT(*) AS n FROM ACADEMY_DB.CURATED.DIM_HCP GROUP BY 1, 2 UNION ALL SELECT 'dim_hco', dq_status, COUNT(*) FROM ACADEMY_DB.CURATED.DIM_HCO GROUP BY 1, 2 ORDER BY 1, 2
-ERROR: 000904 (42000): SQL compilation error: error line 1 at position 124
-invalid identifier 'DQ_STATUS' (request_id=fe8fc915-6350-43f8-b3dd-204394a0458f, sfqid=01c94324-0000-cceb-0001-696a0004709a)
+TBL | DQ_STATUS | N
+dim_hco | OK | 145
+dim_hco | WARNING | 8
+dim_hcp | BLOCKED | 38
+dim_hcp | OK | 865
+dim_hcp | WARNING | 124
 
 --- Sample duplicate candidates [transform] ---
 SELECT hcp_id, duplicate_hcp_id, license_number, name_a, name_b, name_similarity FROM ACADEMY_DB.CURATED.HCP_DUPLICATE_CANDIDATES ORDER BY name_similarity LIMIT 10

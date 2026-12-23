@@ -9,12 +9,14 @@ with hco as (
 flags as (
     select
         hco.*,
-        city is null                                       as dq_missing_city,
-        coalesce(bed_count < 0, false)                     as dq_negative_beds,      -- NULL beds is not "negative"
-        -- the parent organisation must exist in the same list
-        parent_hco_id is not null
-          and parent_hco_id not in (select hco_id from hco) as dq_parent_not_found
+        hco.city is null                                   as dq_missing_city,
+        coalesce(hco.bed_count < 0, false)                 as dq_negative_beds,      -- NULL beds is not "negative"
+        -- a parent is named, but the left join below found no organisation with that id
+        hco.parent_hco_id is not null and parent.hco_id is null as dq_parent_not_found
     from hco
+    -- look up the parent in the same list (LEFT: organisations without a parent stay)
+    left join hco as parent
+        on hco.parent_hco_id = parent.hco_id
 )
 
 -- 3) One status the business understands
