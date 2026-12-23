@@ -1,0 +1,7 @@
+rule_id,model_name,column_name,check_type,param,severity,is_active,description
+missing_license,dim_hcp,license_number,not_null,,BLOCKED,true,No licence number: we cannot prove this is a real licensed professional
+missing_email,dim_hcp,email,not_null,,WARNING,true,No email address
+invalid_email,dim_hcp,email,regex,^[^@ ]+@[^@ ]+[.][a-z.]+$,WARNING,true,Email does not look like name@domain.xx
+missing_specialty,dim_hcp,primary_specialty_code,not_null,,WARNING,true,No specialty code
+missing_city,dim_hcp,city,not_null,,WARNING,true,No city in the address
+invalid_phone,dim_hcp,phone,regex,^[+][0-9][0-9 ]+$,WARNING,true,Phone is not an international number like +30 21 1234567

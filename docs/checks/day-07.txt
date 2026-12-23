@@ -1,0 +1,228 @@
+﻿Fast-track check for day 7, generated 2026-12-23T16:48:56
+
+===== Tool versions =====
+ERROR: The term 'gh' is not recognized as the name of a cmdlet, function, script file, or operable program. Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+
+===== Git status =====
+## main...origin/main
+ M scripts/check_snowflake.py
+ M transform/dbt_project.yml
+ M transform/models/curated/dim_hcp.sql
+?? transform/macros/dq_rules.sql
+?? transform/macros/log_run_results.sql
+?? transform/models/dq/
+?? transform/seeds/dq_rules.csv
+?? transform/tests/
+
+
+===== Recent commits =====
+c9a84d4 Day 6: fix dim_hco parent check
+b157163 Day 6: re-run report after dbt build
+f29795a Day 6: curated dims, links, duplicate candidates, DQ status and tests
+cecc688 Day 5: dbt project, SVC_TRANSFORM, seeds, staging models and tests
+e0c682d Remove accidental .env copy; ignore all .env variants
+30816b8 Remove accidental .env copy; ignore all .env variants
+33f7445 Day 4: REST connector, sources.yaml, ingest log, incremental loads
+21a06be Day 3: landing stage, RAW tables, file loader, DQ findings
+4b2945c Day 2: database, schemas, roles, service user, connection module, check script
+84f1bfe Day 1: project skeleton, Python env, warehouses and resource monitor
+
+
+===== Tracked files =====
+.env.example
+.gitignore
+README.md
+ai/.gitkeep
+apps/.gitkeep
+docs/.gitkeep
+docs/checks/day-02.txt
+docs/checks/day-03.txt
+docs/checks/day-04.txt
+docs/checks/day-05.txt
+docs/checks/day-06.txt
+evaluation/.gitkeep
+infra/.gitkeep
+infra/01_warehouses.sql
+infra/02_database_schemas.sql
+infra/03_roles_grants.sql
+infra/04_service_users.sql
+infra/05_stages_tables.sql
+ingestion/.gitkeep
+ingestion/connectors/__init__.py
+ingestion/connectors/file.py
+ingestion/connectors/rest_api.py
+ingestion/load_file.py
+ingestion/raw_writer.py
+ingestion/run.py
+ingestion/snowflake_conn.py
+ingestion/sources.yaml
+mock_sources/.gitkeep
+mock_sources/crm_api.py
+mock_sources/data/_answer_key.json
+mock_sources/data/hco_orgs.csv
+mock_sources/data/hcp_crm.json
+mock_sources/generate_data.py
+orchestration/.gitkeep
+quality/.gitkeep
+requirements.txt
+scripts/check_day.ps1
+scripts/check_snowflake.py
+scripts/load_env.ps1
+transform/.gitkeep
+transform/dbt_project.yml
+transform/macros/generate_schema_name.sql
+transform/models/curated/_curated.yml
+transform/models/curated/dim_hco.sql
+transform/models/curated/dim_hcp.sql
+transform/models/curated/hcp_duplicate_candidates.sql
+transform/models/curated/hcp_hco.sql
+transform/models/staging/_sources.yml
+transform/models/staging/_staging.yml
+transform/models/staging/stg_hco.sql
+transform/models/staging/stg_hcp.sql
+transform/models/staging/stg_hcp_affiliations.sql
+transform/profiles.yml
+transform/seeds/country_codes.csv
+transform/seeds/specialties.csv
+
+
+===== Python packages =====
+agate==1.9.1
+annotated-doc==0.0.7
+annotated-types==0.8.0
+anyio==4.16.0
+attrs==26.1.0
+babel==2.19.0
+certifi==2026.11.20
+cffi==2.1.1
+charset-normalizer==3.5.3
+click==8.5.1
+colorama==0.4.6
+cryptography==51.0.1
+daff==1.4.2
+dbt-adapters==1.25.0
+dbt-common==1.39.0
+dbt-core==1.12.8
+dbt-core-experimental-parser==2.0.15
+dbt-extractor==0.6.0
+dbt-protos==1.0.658
+dbt-snowflake==1.12.6
+deepdiff==8.6.2
+fastapi==0.168.4
+h11==0.16.0
+idna==3.22
+importlib_metadata==10.2.0
+isodate==0.7.2
+Jinja2==3.1.6
+jsonschema==4.26.0
+jsonschema-specifications==2025.9.1
+lazy-importer==0.1.0
+leather==0.4.1
+MarkupSafe==3.0.4
+mashumaro==3.17
+metricflow==0.214.0
+more-itertools==10.8.0
+msgpack==1.2.4
+networkx==3.7
+numpy==2.5.5
+opentelemetry-api==1.46.2
+orderly-set==5.5.0
+packaging==26.4
+pandas==3.1.2
+parsedatetime==2.7
+pathspec==1.0.4
+pip==26.3.1
+protobuf==6.33.6
+pyarrow==26.0.1
+pycparser==3.12
+pydantic==2.14.4
+pydantic_core==2.50.5
+pyOpenSSL==26.5.1
+python-dateutil==2.9.0.post0
+python-dotenv==1.2.4
+python-slugify==9.2.1
+pytimeparse==1.1.10
+pytz==2026.6
+PyYAML==6.0.5
+RapidFuzz==3.14.7
+referencing==0.37.0
+requests==2.34.2
+rpds-py==2026.9.1
+six==1.17.0
+snowflake-connector-python==5.4.0
+snowplow-tracker==1.1.1
+sqlglot==30.41.0
+sqlparse==0.6.1
+starlette==1.11.2
+tabulate==0.10.0
+text-unidecode==1.3
+tomlkit==0.15.3
+typing_extensions==4.16.0
+typing-inspection==0.4.5
+tzdata==2026.6
+urllib3==2.8.1
+uvicorn==0.58.0
+zipp==4.1.2
+
+
+===== Snowflake checks =====
+python.exe : C:\Users\Minda\dev\ai-data-platform\.venv\Lib\site-packages\snowflake\connector\connection\_connection.py:144: 
+FutureWarning: enable_server_session_keep_alive_auto_detection was not set and defaults to True. In a future version, the default 
+will change to None. Please provide an explicit value: True = check for running async queries before logout (queries are 
+preserved); False/None = always send logout on close (async queries may be terminated by server). Logout behavior can also be 
+overridden with server_session_keep_alive. See the connection parameter docs for more info.
+At C:\Users\Minda\dev\ai-data-platform\scripts\check_day.ps1:21 char:41
++ ...  Section "Snowflake checks" { & $py scripts\check_snowflake.py $Day }
++                                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (C:\Users\Minda\... for more info.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  options = self.config.to_proto_options(
+
+--- Active DQ rules (from the dq_rules seed) [transform] ---
+SELECT rule_id, model_name, column_name, check_type, severity, is_active FROM ACADEMY_DB.STAGING.DQ_RULES ORDER BY rule_id
+RULE_ID | MODEL_NAME | COLUMN_NAME | CHECK_TYPE | SEVERITY | IS_ACTIVE
+invalid_email | dim_hcp | email | regex | WARNING | True
+invalid_phone | dim_hcp | phone | regex | WARNING | True
+missing_city | dim_hcp | city | not_null | WARNING | True
+missing_email | dim_hcp | email | not_null | WARNING | True
+missing_license | dim_hcp | license_number | not_null | BLOCKED | True
+missing_specialty | dim_hcp | primary_specialty_code | not_null | WARNING | True
+
+--- dim_hcp DQ status [transform] ---
+SELECT dq_status, COUNT(*) AS n FROM ACADEMY_DB.CURATED.DIM_HCP GROUP BY 1 ORDER BY 1
+DQ_STATUS | N
+BLOCKED | 38
+OK | 854
+WARNING | 135
+
+--- DQ history: one row per rule per run [transform] ---
+SELECT checked_at, dbt_run_id, rule_id, severity, failed_rows, total_rows, pass_pct FROM ACADEMY_DB.DQ.DQ_RESULTS ORDER BY checked_at, rule_id
+CHECKED_AT | DBT_RUN_ID | RULE_ID | SEVERITY | FAILED_ROWS | TOTAL_ROWS | PASS_PCT
+2026-12-23 06:47:05.339000-08:00 | 779f0fc3-e198-4789-aab5-e6e626dc33be | invalid_email | WARNING | 21 | 1027 | 97.96
+2026-12-23 06:47:05.339000-08:00 | 779f0fc3-e198-4789-aab5-e6e626dc33be | invalid_phone | WARNING | 15 | 1027 | 98.54
+2026-12-23 06:47:05.339000-08:00 | 779f0fc3-e198-4789-aab5-e6e626dc33be | missing_city | WARNING | 23 | 1027 | 97.76
+2026-12-23 06:47:05.339000-08:00 | 779f0fc3-e198-4789-aab5-e6e626dc33be | missing_email | WARNING | 31 | 1027 | 96.98
+2026-12-23 06:47:05.339000-08:00 | 779f0fc3-e198-4789-aab5-e6e626dc33be | missing_license | BLOCKED | 38 | 1027 | 96.30
+2026-12-23 06:47:05.339000-08:00 | 779f0fc3-e198-4789-aab5-e6e626dc33be | missing_specialty | WARNING | 57 | 1027 | 94.45
+2026-12-23 06:47:25.539000-08:00 | 2d0bada1-345d-4c7d-95b1-baaa0a968b13 | invalid_email | WARNING | 21 | 1027 | 97.96
+2026-12-23 06:47:25.539000-08:00 | 2d0bada1-345d-4c7d-95b1-baaa0a968b13 | invalid_phone | WARNING | 15 | 1027 | 98.54
+2026-12-23 06:47:25.539000-08:00 | 2d0bada1-345d-4c7d-95b1-baaa0a968b13 | missing_city | WARNING | 23 | 1027 | 97.76
+2026-12-23 06:47:25.539000-08:00 | 2d0bada1-345d-4c7d-95b1-baaa0a968b13 | missing_email | WARNING | 31 | 1027 | 96.98
+2026-12-23 06:47:25.539000-08:00 | 2d0bada1-345d-4c7d-95b1-baaa0a968b13 | missing_license | BLOCKED | 38 | 1027 | 96.30
+2026-12-23 06:47:25.539000-08:00 | 2d0bada1-345d-4c7d-95b1-baaa0a968b13 | missing_specialty | WARNING | 57 | 1027 | 94.45
+
+--- Run log: results per dbt run [transform] ---
+SELECT dbt_run_id, MIN(logged_at) AS logged_at, COUNT(*) AS nodes, COUNT_IF(status IN ('success', 'pass')) AS ok, COUNT_IF(status IN ('error', 'fail')) AS failed, COUNT_IF(status = 'skipped') AS skipped, COUNT_IF(status = 'warn') AS warned FROM ACADEMY_DB.DQ.DBT_RUN_RESULTS GROUP BY 1 ORDER BY 2
+DBT_RUN_ID | LOGGED_AT | NODES | OK | FAILED | SKIPPED | WARNED
+cd14a0eb-9b2c-4af6-bba5-f9283425411e | 2026-12-23 06:15:35.876000-08:00 | 21 | 21 | 0 | 0 | 0
+23bc49fb-2f8f-4093-b958-e03bd22e74c3 | 2026-12-23 06:18:06.618000-08:00 | 1 | 1 | 0 | 0 | 0
+71d913d2-45ea-4d7d-9818-d75d631b4552 | 2026-12-23 06:33:33.700000-08:00 | 22 | 22 | 0 | 0 | 0
+cd79d8a6-89ce-46b4-9d4f-688877001c2a | 2026-12-23 06:41:16.256000-08:00 | 22 | 22 | 0 | 0 | 0
+779f0fc3-e198-4789-aab5-e6e626dc33be | 2026-12-23 06:47:06.727000-08:00 | 26 | 26 | 0 | 0 | 0
+2d0bada1-345d-4c7d-95b1-baaa0a968b13 | 2026-12-23 06:47:27.195000-08:00 | 26 | 26 | 0 | 0 | 0
+
+--- Run log: anything that did not succeed [transform] ---
+SELECT logged_at, node_name, resource_type, status, LEFT(message, 100) AS message FROM ACADEMY_DB.DQ.DBT_RUN_RESULTS WHERE status NOT IN ('success', 'pass') ORDER BY logged_at DESC LIMIT 20
+LOGGED_AT | NODE_NAME | RESOURCE_TYPE | STATUS | MESSAGE
+

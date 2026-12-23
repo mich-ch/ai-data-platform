@@ -81,6 +81,25 @@ CHECKS = {
          "SELECT hcp_id, duplicate_hcp_id, license_number, name_a, name_b, name_similarity "
          "FROM ACADEMY_DB.CURATED.HCP_DUPLICATE_CANDIDATES ORDER BY name_similarity LIMIT 10", "transform"),
     ],
+    7: [
+        ("Active DQ rules (from the dq_rules seed)",
+         "SELECT rule_id, model_name, column_name, check_type, severity, is_active "
+         "FROM ACADEMY_DB.STAGING.DQ_RULES ORDER BY rule_id", "transform"),
+        ("dim_hcp DQ status",
+         "SELECT dq_status, COUNT(*) AS n FROM ACADEMY_DB.CURATED.DIM_HCP GROUP BY 1 ORDER BY 1", "transform"),
+        ("DQ history: one row per rule per run",
+         "SELECT checked_at, dbt_run_id, rule_id, severity, failed_rows, total_rows, pass_pct "
+         "FROM ACADEMY_DB.DQ.DQ_RESULTS ORDER BY checked_at, rule_id", "transform"),
+        ("Run log: results per dbt run",
+         "SELECT dbt_run_id, MIN(logged_at) AS logged_at, COUNT(*) AS nodes, "
+         "COUNT_IF(status IN ('success', 'pass')) AS ok, COUNT_IF(status IN ('error', 'fail')) AS failed, "
+         "COUNT_IF(status = 'skipped') AS skipped, COUNT_IF(status = 'warn') AS warned "
+         "FROM ACADEMY_DB.DQ.DBT_RUN_RESULTS GROUP BY 1 ORDER BY 2", "transform"),
+        ("Run log: anything that did not succeed",
+         "SELECT logged_at, node_name, resource_type, status, LEFT(message, 100) AS message "
+         "FROM ACADEMY_DB.DQ.DBT_RUN_RESULTS WHERE status NOT IN ('success', 'pass') "
+         "ORDER BY logged_at DESC LIMIT 20", "transform"),
+    ],
 }
 
 

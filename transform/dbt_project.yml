@@ -9,7 +9,7 @@ profile: academy
 model-paths: ["models"]     # your SELECT files
 seed-paths: ["seeds"]       # small CSV lookup lists
 macro-paths: ["macros"]     # reusable snippets (Day 6: generate_schema_name)
-test-paths: ["tests"]       # extra tests (Day 7)
+test-paths: ["tests"]       # your own tests (Day 7)
 
 # 3) Where dbt writes its working files (git-ignored, safe to delete)
 target-path: "target"
@@ -24,6 +24,24 @@ models:
   academy:
     staging:                  # models\staging\  -> views in STAGING (the default schema from profiles.yml)
       +materialized: view
-    curated:                  # models\curated\  -> TABLES in CURATED (NEW on Day 6)
+    curated:                  # models\curated\  -> TABLES in CURATED (Day 6)
       +schema: CURATED
       +materialized: table
+    dq:                       # models\dq\  -> tables in DQ that only ever ADD rows (NEW on Day 7)
+      +schema: DQ
+      +materialized: incremental
+      +incremental_strategy: append   # just add the new rows, never update or delete old ones
+
+# 6) Seed settings (NEW on Day 7): tell dbt the exact type of 2 columns of dq_rules.csv,
+#    instead of letting it guess from the values
+seeds:
+  academy:
+    dq_rules:
+      +column_types:
+        param: varchar
+        is_active: boolean
+
+# 7) Run log (NEW on Day 7): after EVERY dbt command, save what happened to DQ.DBT_RUN_RESULTS
+on-run-end:
+  - "{{ create_run_results_table() }}"
+  - "{{ log_run_results(results) }}"

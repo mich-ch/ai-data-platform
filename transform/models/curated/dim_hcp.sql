@@ -1,20 +1,17 @@
--- dim_hcp.sql, final version: one row per doctor, with DQ flags, DQ status,
--- primary organisation and possible duplicate.
+-- dim_hcp.sql, Day 7 version: the DQ checks now come from seeds\dq_rules.csv.
+-- To add, change or switch off a check, edit the CSV. This file stays the same.
+-- depends_on: {{ ref('dq_rules') }}
 
 -- 1) Start from the clean STAGING view
 with hcp as (
     select * from {{ ref('stg_hcp') }}
 ),
 
--- 2) One TRUE/FALSE flag per known problem
+-- 2) One TRUE/FALSE flag per ACTIVE rule for dim_hcp (written by the macro)
 flags as (
     select
-        hcp.*,
-        license_number is null                          as dq_missing_license,
-        email is null                                   as dq_missing_email,
-        coalesce(email_is_valid = false, false)         as dq_invalid_email,   -- NULL email is not "invalid"
-        primary_specialty_code is null                  as dq_missing_specialty,
-        city is null                                    as dq_missing_city
+        hcp.*
+        {{ dq_flag_columns('dim_hcp') }}
     from hcp
 ),
 
@@ -37,22 +34,14 @@ dups as (
     group by hcp_id
 )
 
--- 5) Put it together: count the problems and turn them into one status
+-- 5) Put it together: problem count and status (written by the macro)
 select
     f.*,
     p.primary_hco_id,
     p.primary_hco_name,
     d.possible_duplicate_of,
-    (dq_missing_license::int + dq_missing_email::int + dq_invalid_email::int
-     + dq_missing_specialty::int + dq_missing_city::int)        as dq_issue_count,
-    case
-        when dq_missing_license then 'BLOCKED'      -- can't prove who the doctor is: don't use
-        when dq_missing_email or dq_invalid_email
-          or dq_missing_specialty or dq_missing_city
-                                then 'WARNING'      -- usable, but fix it
-        else 'OK'
-    end                                                          as dq_status,
-    current_timestamp()                                          as built_at
+    {{ dq_summary_columns('dim_hcp') }},
+    current_timestamp() as built_at
 from flags f
 left join primary_org p on f.hcp_id = p.hcp_id     -- LEFT: keep doctors with no known organisation
 left join dups        d on f.hcp_id = d.hcp_id     -- LEFT: most doctors have no duplicate

@@ -1,0 +1,15 @@
+# _dq.yml - descriptions and tests for the DQ history table.
+
+version: 2
+
+models:
+  - name: dq_results
+    description: One row per DQ rule per dbt run. Grows over time, so you can see trends.
+    columns:
+      - name: rule_id
+        data_tests: [not_null]
+      - name: severity
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['BLOCKED', 'WARNING']
