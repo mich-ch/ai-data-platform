@@ -8,8 +8,8 @@ profile: academy
 # 2) Where dbt finds each kind of file (folders inside transform\)
 model-paths: ["models"]     # your SELECT files
 seed-paths: ["seeds"]       # small CSV lookup lists
-macro-paths: ["macros"]     # reusable snippets (not needed today)
-test-paths: ["tests"]       # extra tests (not needed today)
+macro-paths: ["macros"]     # reusable snippets (Day 6: generate_schema_name)
+test-paths: ["tests"]       # extra tests (Day 7)
 
 # 3) Where dbt writes its working files (git-ignored, safe to delete)
 target-path: "target"
@@ -19,9 +19,11 @@ clean-targets: ["target", "dbt_packages"]
 flags:
   send_anonymous_usage_stats: false
 
-# 5) How to build models: everything in models\staging becomes a VIEW
-#    (a saved SELECT; it stores no data). The schema comes from profiles.yml: STAGING.
+# 5) How to build models, folder by folder
 models:
   academy:
-    staging:
+    staging:                  # models\staging\  -> views in STAGING (the default schema from profiles.yml)
       +materialized: view
+    curated:                  # models\curated\  -> TABLES in CURATED (NEW on Day 6)
+      +schema: CURATED
+      +materialized: table

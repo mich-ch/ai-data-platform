@@ -1,0 +1,205 @@
+﻿Fast-track check for day 6, generated 2026-12-23T14:17:52
+
+===== Tool versions =====
+ERROR: The term 'gh' is not recognized as the name of a cmdlet, function, script file, or operable program. Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+
+===== Git status =====
+## main...origin/main
+ M scripts/check_snowflake.py
+ M transform/dbt_project.yml
+?? transform/macros/
+?? transform/models/curated/
+
+
+===== Recent commits =====
+cecc688 Day 5: dbt project, SVC_TRANSFORM, seeds, staging models and tests
+e0c682d Remove accidental .env copy; ignore all .env variants
+30816b8 Remove accidental .env copy; ignore all .env variants
+33f7445 Day 4: REST connector, sources.yaml, ingest log, incremental loads
+21a06be Day 3: landing stage, RAW tables, file loader, DQ findings
+4b2945c Day 2: database, schemas, roles, service user, connection module, check script
+84f1bfe Day 1: project skeleton, Python env, warehouses and resource monitor
+
+
+===== Tracked files =====
+.env.example
+.gitignore
+README.md
+ai/.gitkeep
+apps/.gitkeep
+docs/.gitkeep
+docs/checks/day-02.txt
+docs/checks/day-03.txt
+docs/checks/day-04.txt
+docs/checks/day-05.txt
+evaluation/.gitkeep
+infra/.gitkeep
+infra/01_warehouses.sql
+infra/02_database_schemas.sql
+infra/03_roles_grants.sql
+infra/04_service_users.sql
+infra/05_stages_tables.sql
+ingestion/.gitkeep
+ingestion/connectors/__init__.py
+ingestion/connectors/file.py
+ingestion/connectors/rest_api.py
+ingestion/load_file.py
+ingestion/raw_writer.py
+ingestion/run.py
+ingestion/snowflake_conn.py
+ingestion/sources.yaml
+mock_sources/.gitkeep
+mock_sources/crm_api.py
+mock_sources/data/_answer_key.json
+mock_sources/data/hco_orgs.csv
+mock_sources/data/hcp_crm.json
+mock_sources/generate_data.py
+orchestration/.gitkeep
+quality/.gitkeep
+requirements.txt
+scripts/check_day.ps1
+scripts/check_snowflake.py
+scripts/load_env.ps1
+transform/.gitkeep
+transform/dbt_project.yml
+transform/models/staging/_sources.yml
+transform/models/staging/_staging.yml
+transform/models/staging/stg_hco.sql
+transform/models/staging/stg_hcp.sql
+transform/models/staging/stg_hcp_affiliations.sql
+transform/profiles.yml
+transform/seeds/country_codes.csv
+transform/seeds/specialties.csv
+
+
+===== Python packages =====
+agate==1.9.1
+annotated-doc==0.0.7
+annotated-types==0.8.0
+anyio==4.16.0
+attrs==26.1.0
+babel==2.19.0
+certifi==2026.11.20
+cffi==2.1.1
+charset-normalizer==3.5.3
+click==8.5.1
+colorama==0.4.6
+cryptography==51.0.1
+daff==1.4.2
+dbt-adapters==1.25.0
+dbt-common==1.39.0
+dbt-core==1.12.8
+dbt-core-experimental-parser==2.0.15
+dbt-extractor==0.6.0
+dbt-protos==1.0.658
+dbt-snowflake==1.12.6
+deepdiff==8.6.2
+fastapi==0.168.4
+h11==0.16.0
+idna==3.22
+importlib_metadata==10.2.0
+isodate==0.7.2
+Jinja2==3.1.6
+jsonschema==4.26.0
+jsonschema-specifications==2025.9.1
+lazy-importer==0.1.0
+leather==0.4.1
+MarkupSafe==3.0.4
+mashumaro==3.17
+metricflow==0.214.0
+more-itertools==10.8.0
+msgpack==1.2.4
+networkx==3.7
+numpy==2.5.5
+opentelemetry-api==1.46.2
+orderly-set==5.5.0
+packaging==26.4
+pandas==3.1.2
+parsedatetime==2.7
+pathspec==1.0.4
+pip==26.3.1
+protobuf==6.33.6
+pyarrow==26.0.1
+pycparser==3.12
+pydantic==2.14.4
+pydantic_core==2.50.5
+pyOpenSSL==26.5.1
+python-dateutil==2.9.0.post0
+python-dotenv==1.2.4
+python-slugify==9.2.1
+pytimeparse==1.1.10
+pytz==2026.6
+PyYAML==6.0.5
+RapidFuzz==3.14.7
+referencing==0.37.0
+requests==2.34.2
+rpds-py==2026.9.1
+six==1.17.0
+snowflake-connector-python==5.4.0
+snowplow-tracker==1.1.1
+sqlglot==30.41.0
+sqlparse==0.6.1
+starlette==1.11.2
+tabulate==0.10.0
+text-unidecode==1.3
+tomlkit==0.15.3
+typing_extensions==4.16.0
+typing-inspection==0.4.5
+tzdata==2026.6
+urllib3==2.8.1
+uvicorn==0.58.0
+zipp==4.1.2
+
+
+===== Snowflake checks =====
+python.exe : C:\Users\Minda\dev\ai-data-platform\.venv\Lib\site-packages\snowflake\connector\connection\_connection.py:144: 
+FutureWarning: enable_server_session_keep_alive_auto_detection was not set and defaults to True. In a future version, the default 
+will change to None. Please provide an explicit value: True = check for running async queries before logout (queries are 
+preserved); False/None = always send logout on close (async queries may be terminated by server). Logout behavior can also be 
+overridden with server_session_keep_alive. See the connection parameter docs for more info.
+At C:\Users\Minda\dev\ai-data-platform\scripts\check_day.ps1:21 char:41
++ ...  Section "Snowflake checks" { & $py scripts\check_snowflake.py $Day }
++                                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (C:\Users\Minda\... for more info.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  options = self.config.to_proto_options(
+
+--- Tables dbt built in CURATED [transform] ---
+SELECT table_name, table_type, row_count, table_owner FROM ACADEMY_DB.INFORMATION_SCHEMA.TABLES WHERE table_schema = 'CURATED' ORDER BY table_name
+TABLE_NAME | TABLE_TYPE | ROW_COUNT | TABLE_OWNER
+DIM_HCO | BASE TABLE | 153 | TRANSFORMER_ROLE
+DIM_HCP | BASE TABLE | 1027 | TRANSFORMER_ROLE
+HCP_DUPLICATE_CANDIDATES | BASE TABLE | 28 | TRANSFORMER_ROLE
+HCP_HCO | BASE TABLE | 1679 | TRANSFORMER_ROLE
+
+--- Row counts: STAGING vs CURATED [transform] ---
+SELECT 'stg_hcp' AS what, COUNT(*) AS n FROM ACADEMY_DB.STAGING.STG_HCP UNION ALL SELECT 'dim_hcp', COUNT(*) FROM ACADEMY_DB.CURATED.DIM_HCP UNION ALL SELECT 'stg_hco', COUNT(*) FROM ACADEMY_DB.STAGING.STG_HCO UNION ALL SELECT 'dim_hco', COUNT(*) FROM ACADEMY_DB.CURATED.DIM_HCO UNION ALL SELECT 'stg_hcp_affiliations', COUNT(*) FROM ACADEMY_DB.STAGING.STG_HCP_AFFILIATIONS UNION ALL SELECT 'hcp_hco (known orgs only)', COUNT(*) FROM ACADEMY_DB.CURATED.HCP_HCO UNION ALL SELECT 'hcp_duplicate_candidates', COUNT(*) FROM ACADEMY_DB.CURATED.HCP_DUPLICATE_CANDIDATES
+WHAT | N
+stg_hcp | 1027
+dim_hcp | 1027
+stg_hco | 153
+dim_hco | 153
+stg_hcp_affiliations | 1703
+hcp_hco (known orgs only) | 1679
+hcp_duplicate_candidates | 28
+
+--- DQ status per table [transform] ---
+SELECT 'dim_hcp' AS tbl, dq_status, COUNT(*) AS n FROM ACADEMY_DB.CURATED.DIM_HCP GROUP BY 1, 2 UNION ALL SELECT 'dim_hco', dq_status, COUNT(*) FROM ACADEMY_DB.CURATED.DIM_HCO GROUP BY 1, 2 ORDER BY 1, 2
+ERROR: 000904 (42000): SQL compilation error: error line 1 at position 124
+invalid identifier 'DQ_STATUS' (request_id=14c67db2-428f-4e50-9e4a-85309bb10d69, sfqid=01c94321-0000-cd06-0001-696a000460fa)
+
+--- Sample duplicate candidates [transform] ---
+SELECT hcp_id, duplicate_hcp_id, license_number, name_a, name_b, name_similarity FROM ACADEMY_DB.CURATED.HCP_DUPLICATE_CANDIDATES ORDER BY name_similarity LIMIT 10
+HCP_ID | DUPLICATE_HCP_ID | LICENSE_NUMBER | NAME_A | NAME_B | NAME_SIMILARITY
+HCP-00683 | HCP-01020 | CMP-719484 | elena martínez | ele martínez | 90
+HCP-00485 | HCP-01014 | IS-626417 | kostas papadakis | kos papadakis | 90
+HCP-00141 | HCP-01003 | RPPS-373056 | hugo lefèvre | hugo lefevre | 94
+HCP-00204 | HCP-01005 | CMP-733035 | diego lópez | die lópez | 95
+HCP-00668 | HCP-01018 | LANR-937623 | müller sophie | müller sop | 95
+HCP-00714 | HCP-01021 | LANR-958304 | hannah müller | hannah muller | 96
+HCP-00264 | HCP-01009 | CMP-643157 | ruiz sofía | ruiz sofia | 96
+HCP-00429 | HCP-01012 | OMCeO-380316 | ferrari matteo | frerari matteo | 97
+HCP-00820 | HCP-01025 | OMCeO-794352 | esposito maria | esposito mar | 97
+HCP-00924 | HCP-01029 | CMP-580778 | carlos fernández | carlos fernandez | 97
+

@@ -61,6 +61,26 @@ CHECKS = {
         ("Flagged, not deleted: invalid emails",
          "SELECT email_is_valid, COUNT(*) FROM ACADEMY_DB.STAGING.STG_HCP GROUP BY 1", "transform"),
     ],
+    6: [
+        ("Tables dbt built in CURATED",
+         "SELECT table_name, table_type, row_count, table_owner FROM ACADEMY_DB.INFORMATION_SCHEMA.TABLES "
+         "WHERE table_schema = 'CURATED' ORDER BY table_name", "transform"),
+        ("Row counts: STAGING vs CURATED",
+         "SELECT 'stg_hcp' AS what, COUNT(*) AS n FROM ACADEMY_DB.STAGING.STG_HCP "
+         "UNION ALL SELECT 'dim_hcp', COUNT(*) FROM ACADEMY_DB.CURATED.DIM_HCP "
+         "UNION ALL SELECT 'stg_hco', COUNT(*) FROM ACADEMY_DB.STAGING.STG_HCO "
+         "UNION ALL SELECT 'dim_hco', COUNT(*) FROM ACADEMY_DB.CURATED.DIM_HCO "
+         "UNION ALL SELECT 'stg_hcp_affiliations', COUNT(*) FROM ACADEMY_DB.STAGING.STG_HCP_AFFILIATIONS "
+         "UNION ALL SELECT 'hcp_hco (known orgs only)', COUNT(*) FROM ACADEMY_DB.CURATED.HCP_HCO "
+         "UNION ALL SELECT 'hcp_duplicate_candidates', COUNT(*) FROM ACADEMY_DB.CURATED.HCP_DUPLICATE_CANDIDATES", "transform"),
+        ("DQ status per table",
+         "SELECT 'dim_hcp' AS tbl, dq_status, COUNT(*) AS n FROM ACADEMY_DB.CURATED.DIM_HCP GROUP BY 1, 2 "
+         "UNION ALL SELECT 'dim_hco', dq_status, COUNT(*) FROM ACADEMY_DB.CURATED.DIM_HCO GROUP BY 1, 2 "
+         "ORDER BY 1, 2", "transform"),
+        ("Sample duplicate candidates",
+         "SELECT hcp_id, duplicate_hcp_id, license_number, name_a, name_b, name_similarity "
+         "FROM ACADEMY_DB.CURATED.HCP_DUPLICATE_CANDIDATES ORDER BY name_similarity LIMIT 10", "transform"),
+    ],
 }
 
 

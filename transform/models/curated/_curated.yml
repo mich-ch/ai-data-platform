@@ -1,0 +1,47 @@
+# _curated.yml - descriptions and tests for the CURATED tables.
+# A test is a query that looks for problems: 0 rows found = PASS.
+
+version: 2
+
+models:
+  - name: dim_hcp                          # 1) must match the file name dim_hcp.sql
+    description: One row per doctor, with DQ flags, a DQ status and a possible duplicate.
+    columns:
+      - name: hcp_id
+        data_tests: [unique, not_null]
+      - name: dq_status
+        description: OK = clean, WARNING = usable but fix it, BLOCKED = can't prove who the doctor is.
+        data_tests:
+          - accepted_values:               # 2) only these 3 values are allowed
+              arguments:
+                values: ['OK', 'WARNING', 'BLOCKED']
+
+  - name: dim_hco
+    description: One row per organisation, with DQ flags and a DQ status.
+    columns:
+      - name: hco_id
+        data_tests: [unique, not_null]
+      - name: dq_status
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['OK', 'WARNING']
+
+  - name: hcp_hco
+    description: One row per doctor-organisation link, only to organisations that exist.
+    columns:
+      - name: hcp_id
+        data_tests:
+          - relationships:                 # 3) every hcp_id here must exist in dim_hcp
+              arguments:
+                to: ref('dim_hcp')
+                field: hcp_id
+      - name: hco_id
+        data_tests:
+          - relationships:                 # 4) every hco_id here must exist in dim_hco
+              arguments:
+                to: ref('dim_hco')
+                field: hco_id
+
+  - name: hcp_duplicate_candidates
+    description: Pairs of different hcp_ids with the same licence and similar names. For steward review.
