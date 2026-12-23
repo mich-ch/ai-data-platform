@@ -1,0 +1,23 @@
+# _staging.yml - descriptions and tests for the staging models.
+# A test is a query that looks for problems: 0 rows found = PASS.
+
+version: 2
+
+models:
+  - name: stg_hcp                     # 1) must match the file name stg_hcp.sql
+    description: One row per doctor (newest version), cleaned. Rows without hcp_id are left out.
+    columns:
+      - name: hcp_id
+        description: CRM ID of the doctor.
+        data_tests: [unique, not_null]   # 2) proves the dedupe worked: no doubles, no blanks
+      - name: email_is_valid
+        description: True if the email looks like name@domain.xx. Bad emails are flagged, not deleted.
+
+  - name: stg_hcp_affiliations
+    description: One row per doctor-organisation link (from the newest version of each doctor).
+
+  - name: stg_hco
+    description: One row per organisation.
+    columns:
+      - name: hco_id
+        data_tests: [unique, not_null]

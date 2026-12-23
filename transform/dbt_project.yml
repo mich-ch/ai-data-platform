@@ -1,0 +1,27 @@
+# dbt_project.yml - the project's settings. dbt looks for this file first.
+
+# 1) The project's name, and which login (from profiles.yml) it uses
+name: academy
+version: "1.0.0"
+profile: academy
+
+# 2) Where dbt finds each kind of file (folders inside transform\)
+model-paths: ["models"]     # your SELECT files
+seed-paths: ["seeds"]       # small CSV lookup lists
+macro-paths: ["macros"]     # reusable snippets (not needed today)
+test-paths: ["tests"]       # extra tests (not needed today)
+
+# 3) Where dbt writes its working files (git-ignored, safe to delete)
+target-path: "target"
+clean-targets: ["target", "dbt_packages"]
+
+# 4) Don't send usage statistics to dbt Labs
+flags:
+  send_anonymous_usage_stats: false
+
+# 5) How to build models: everything in models\staging becomes a VIEW
+#    (a saved SELECT; it stores no data). The schema comes from profiles.yml: STAGING.
+models:
+  academy:
+    staging:
+      +materialized: view

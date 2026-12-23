@@ -1,0 +1,18 @@
+# profiles.yml - how dbt logs in to Snowflake. Same job as snowflake_conn.py for Python.
+# No secrets here: {{ env_var('X') }} reads X from the terminal (filled by load_env.ps1).
+
+academy:                      # 1) login name; must match "profile:" in dbt_project.yml
+  target: dev                 # 2) which of the outputs below to use
+  outputs:
+    dev:
+      type: snowflake
+      # 3) who logs in: the dbt robot user, with its private key (no password)
+      account: "{{ env_var('SNOWFLAKE_ACCOUNT') }}"
+      user: "{{ env_var('SNOWFLAKE_TRANSFORM_USER') }}"
+      private_key_path: "{{ env_var('SNOWFLAKE_TRANSFORM_KEY_PATH') }}"
+      # 4) what it works with once logged in
+      role: TRANSFORMER_ROLE
+      warehouse: TRANSFORM_WH
+      database: ACADEMY_DB
+      schema: STAGING         # 5) where models are created
+      threads: 4              # 6) build up to 4 models at the same time

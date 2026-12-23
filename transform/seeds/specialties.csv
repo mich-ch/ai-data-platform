@@ -1,0 +1,13 @@
+specialty_code,specialty_name
+CARD,Cardiology
+ONCO,Oncology
+NEUR,Neurology
+ENDO,Endocrinology
+DERM,Dermatology
+PEDI,Pediatrics
+GAST,Gastroenterology
+PULM,Pulmonology
+RHEU,Rheumatology
+GENP,General Practice
+PSYC,Psychiatry
+NEPH,Nephrology

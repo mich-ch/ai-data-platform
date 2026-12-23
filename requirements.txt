@@ -4,3 +4,5 @@ requests
 pyyaml
 fastapi
 uvicorn
+dbt-core
+dbt-snowflake

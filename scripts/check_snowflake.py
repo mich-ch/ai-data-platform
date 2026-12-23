@@ -1,10 +1,19 @@
 """Run the Snowflake checks for a given fast-track day and print the results."""
+import os
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # make 'ingestion' importable
 from ingestion.snowflake_conn import get_connection  # noqa: E402
 
+# Which service user runs a check. Each one only sees what its role is allowed to see.
+PROFILES = {
+    "ingest": {},  # SVC_INGEST / LOADER_ROLE (the defaults in .env)
+    "transform": {"user_env": "SNOWFLAKE_TRANSFORM_USER", "key_env": "SNOWFLAKE_TRANSFORM_KEY_PATH",
+                  "role": "TRANSFORMER_ROLE", "warehouse": "TRANSFORM_WH"},
+}
+
+# day -> list of (title, SQL) or (title, SQL, profile). Without a profile, "ingest" is used.
 CHECKS = {
     2: [
         ("Session context",
@@ -12,7 +21,7 @@ CHECKS = {
         ("Schemas visible to LOADER_ROLE", "SHOW SCHEMAS IN DATABASE ACADEMY_DB"),
         ("Grants to LOADER_ROLE", "SHOW GRANTS TO ROLE LOADER_ROLE"),
     ],
-        3: [
+    3: [
         ("Rows per RAW table and batch",
          "SELECT 'HCP_PROFILES' AS tbl, _source, _batch_id, COUNT(*) AS rows_loaded, MAX(_loaded_at) AS loaded_at "
          "FROM ACADEMY_DB.RAW.HCP_PROFILES GROUP BY 1, 2, 3 "
@@ -24,8 +33,7 @@ CHECKS = {
          "FROM ACADEMY_DB.RAW.HCP_PROFILES LIMIT 5"),
         ("Files in the landing stage", "LIST @ACADEMY_DB.RAW.LANDING"),
     ],
-
-        4: [
+    4: [
         ("Ingestion runs",
          "SELECT source, status, rows_extracted, rows_loaded, watermark_from, watermark_to, "
          "started_at, LEFT(error_message, 80) AS error FROM ACADEMY_DB.RAW.INGEST_LOG ORDER BY started_at"),
@@ -35,7 +43,33 @@ CHECKS = {
          "UNION ALL SELECT 'HCO_PROFILES', _source, COUNT(*), COUNT(DISTINCT _batch_id) "
          "FROM ACADEMY_DB.RAW.HCO_PROFILES GROUP BY 1, 2"),
     ],
+    5: [
+        ("dbt session", "SELECT CURRENT_USER(), CURRENT_ROLE(), CURRENT_WAREHOUSE()", "transform"),
+        ("Objects dbt built in STAGING",
+         "SELECT table_name, table_type, row_count, table_owner FROM ACADEMY_DB.INFORMATION_SCHEMA.TABLES "
+         "WHERE table_schema = 'STAGING' ORDER BY table_name", "transform"),
+        ("Row counts: RAW vs STAGING",
+         "SELECT 'raw HCP rows' AS what, COUNT(*) AS n FROM ACADEMY_DB.RAW.HCP_PROFILES "
+         "UNION ALL SELECT 'stg_hcp (one per HCP)', COUNT(*) FROM ACADEMY_DB.STAGING.STG_HCP "
+         "UNION ALL SELECT 'stg_hcp_affiliations', COUNT(*) FROM ACADEMY_DB.STAGING.STG_HCP_AFFILIATIONS "
+         "UNION ALL SELECT 'raw HCO rows', COUNT(*) FROM ACADEMY_DB.RAW.HCO_PROFILES "
+         "UNION ALL SELECT 'stg_hco (one per HCO)', COUNT(*) FROM ACADEMY_DB.STAGING.STG_HCO", "transform"),
+        ("Standardisation worked: country and status values",
+         "SELECT 'country' AS attr, country_code AS value, COUNT(*) AS n FROM ACADEMY_DB.STAGING.STG_HCP GROUP BY 1, 2 "
+         "UNION ALL SELECT 'status', status, COUNT(*) FROM ACADEMY_DB.STAGING.STG_HCP GROUP BY 1, 2 "
+         "ORDER BY 1, 3 DESC", "transform"),
+        ("Flagged, not deleted: invalid emails",
+         "SELECT email_is_valid, COUNT(*) FROM ACADEMY_DB.STAGING.STG_HCP GROUP BY 1", "transform"),
+    ],
 }
+
+
+def connect(profile: str):
+    p = PROFILES[profile]
+    if not p:
+        return get_connection()
+    return get_connection(role=p["role"], warehouse=p["warehouse"],
+                          user=os.environ[p["user_env"]], key_path=os.environ[p["key_env"]])
 
 
 def run(day: int) -> None:
@@ -43,17 +77,25 @@ def run(day: int) -> None:
     if not checks:
         print(f"No Snowflake checks defined for day {day}.")
         return
-    with get_connection() as conn:
-        cur = conn.cursor()
-        for title, sql in checks:
-            print(f"\n--- {title} ---\n{sql}")
+    conns = {}
+    try:
+        for check in checks:
+            title, sql = check[0], check[1]
+            profile = check[2] if len(check) > 2 else "ingest"
+            print(f"\n--- {title} [{profile}] ---\n{sql}")
             try:
+                if profile not in conns:
+                    conns[profile] = connect(profile)
+                cur = conns[profile].cursor()
                 cur.execute(sql)
                 print(" | ".join(col[0] for col in cur.description))
                 for row in cur.fetchall():
                     print(" | ".join(str(v) for v in row))
             except Exception as exc:  # report and continue with the next check
                 print(f"ERROR: {exc}")
+    finally:
+        for c in conns.values():
+            c.close()
 
 
 if __name__ == "__main__":

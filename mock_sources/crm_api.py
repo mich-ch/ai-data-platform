@@ -17,12 +17,17 @@ from pathlib import Path
 from dotenv import load_dotenv
 from fastapi import FastAPI, Header, HTTPException, Query
 
+# Copy the settings from .env into memory, so we can read CRM_API_KEY below
 load_dotenv()
+# The practice data made by generate_data.py
 DATA_FILE = Path(__file__).resolve().parent / "data" / "hcp_crm.json"
+# The key that callers must send; "dev-key" is used only if .env has no CRM_API_KEY
 API_KEY = os.environ.get("CRM_API_KEY", "dev-key")
 FAILURE_RATE = float(os.environ.get("MOCK_FAILURE_RATE", "0"))  # e.g. 0.2 = 20% of calls fail with 503
 
+# Create the web application; uvicorn starts this 'app' object
 app = FastAPI(title="Mock CRM API", version="1.0")
+# Load all the doctors into memory once, when the API starts
 RECORDS: list[dict] = json.loads(DATA_FILE.read_text(encoding="utf-8"))
 
 
@@ -31,32 +36,46 @@ def _sorted(records: list[dict]) -> list[dict]:
     return sorted(records, key=lambda r: (r["updated_at"], r.get("hcp_id") or ""))
 
 
+# When someone calls GET /hcps, run the function below
 @app.get("/hcps")
 def list_hcps(
+    # Page number (1 or more), records per page (1 to 500), and the optional bookmark
     page: int = Query(1, ge=1),
     page_size: int = Query(100, ge=1, le=500),
     updated_since: str | None = None,
+    # FastAPI fills this from the X-API-Key header of the request
     x_api_key: str | None = Header(default=None),
 ):
+    # 1) Check the key: wrong or missing = 401, no data
     if x_api_key != API_KEY:
         raise HTTPException(status_code=401, detail="Invalid or missing API key")
+    # 2) Pretend to break sometimes, to test the retries (off unless MOCK_FAILURE_RATE is set)
     if random.random() < FAILURE_RATE:
         raise HTTPException(status_code=503, detail="CRM temporarily unavailable, try again")
 
+    # 3) Keep only records changed after the bookmark (no bookmark = all records), in a fixed order
     rows = _sorted([r for r in RECORDS if not updated_since or r["updated_at"] > updated_since])
+    # 4) Cut out one page: page 1 = records 0-99, page 2 = records 100-199, and so on
     start = (page - 1) * page_size
     chunk = rows[start:start + page_size]
+    # Are there more records after this page?
     has_more = start + page_size < len(rows)
+    # 5) Send the page back; next_page is None on the last page, which tells the caller to stop
     return {"data": chunk, "page": page, "page_size": page_size,
             "total": len(rows), "next_page": page + 1 if has_more else None}
 
 
+# Testing helper: when someone calls POST /admin/touch, run the function below
 @app.post("/admin/touch")
 def touch(n: int = Query(5, ge=1, le=100)):
     """Pretend n HCPs were edited in the CRM just now (for testing incremental loads)."""
+    # The current time in UTC, in the same text format as the other records
     now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    # Choose n random doctors that have an id
     picked = random.sample([r for r in RECORDS if r.get("hcp_id")], k=n)
+    # Give each one a new updated_at, so the next incremental load finds it (in memory only)
     for r in picked:
         r["updated_at"] = now
         r["status"] = random.choice(["ACTIVE", "INACTIVE"])
+    # Tell the caller which doctors were changed
     return {"touched": [r["hcp_id"] for r in picked], "updated_at": now}

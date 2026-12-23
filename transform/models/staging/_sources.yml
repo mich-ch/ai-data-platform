@@ -1,0 +1,20 @@
+# _sources.yml - the RAW tables dbt reads but did NOT build.
+# In SQL you then write {{ source('raw', 'HCP_PROFILES') }} instead of the full table name.
+
+version: 2
+
+sources:
+  - name: raw                         # 1) the nickname used in source('raw', ...)
+    database: ACADEMY_DB              # 2) where the tables really are
+    schema: RAW
+    config:
+      # 3) optional health check: `dbt source freshness` warns if no new data arrived in 24h
+      loaded_at_field: _loaded_at
+      freshness:
+        warn_after: {count: 24, period: hour}
+        error_after: {count: 72, period: hour}
+    tables:                           # 4) the tables we use
+      - name: HCP_PROFILES
+        description: CRM doctor profiles, one JSON document per row in PAYLOAD.
+      - name: HCO_PROFILES
+        description: Organisations from the CSV file, one JSON document per row.
