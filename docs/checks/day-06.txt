@@ -1,17 +1,14 @@
-﻿Fast-track check for day 6, generated 2026-12-23T14:17:52
+﻿Fast-track check for day 6, generated 2026-12-23T14:20:15
 
 ===== Tool versions =====
 ERROR: The term 'gh' is not recognized as the name of a cmdlet, function, script file, or operable program. Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
 
 ===== Git status =====
 ## main...origin/main
- M scripts/check_snowflake.py
- M transform/dbt_project.yml
-?? transform/macros/
-?? transform/models/curated/
 
 
 ===== Recent commits =====
+f29795a Day 6: curated dims, links, duplicate candidates, DQ status and tests
 cecc688 Day 5: dbt project, SVC_TRANSFORM, seeds, staging models and tests
 e0c682d Remove accidental .env copy; ignore all .env variants
 30816b8 Remove accidental .env copy; ignore all .env variants
@@ -32,6 +29,7 @@ docs/checks/day-02.txt
 docs/checks/day-03.txt
 docs/checks/day-04.txt
 docs/checks/day-05.txt
+docs/checks/day-06.txt
 evaluation/.gitkeep
 infra/.gitkeep
 infra/01_warehouses.sql
@@ -62,6 +60,12 @@ scripts/check_snowflake.py
 scripts/load_env.ps1
 transform/.gitkeep
 transform/dbt_project.yml
+transform/macros/generate_schema_name.sql
+transform/models/curated/_curated.yml
+transform/models/curated/dim_hco.sql
+transform/models/curated/dim_hcp.sql
+transform/models/curated/hcp_duplicate_candidates.sql
+transform/models/curated/hcp_hco.sql
 transform/models/staging/_sources.yml
 transform/models/staging/_staging.yml
 transform/models/staging/stg_hco.sql
@@ -187,7 +191,7 @@ hcp_duplicate_candidates | 28
 --- DQ status per table [transform] ---
 SELECT 'dim_hcp' AS tbl, dq_status, COUNT(*) AS n FROM ACADEMY_DB.CURATED.DIM_HCP GROUP BY 1, 2 UNION ALL SELECT 'dim_hco', dq_status, COUNT(*) FROM ACADEMY_DB.CURATED.DIM_HCO GROUP BY 1, 2 ORDER BY 1, 2
 ERROR: 000904 (42000): SQL compilation error: error line 1 at position 124
-invalid identifier 'DQ_STATUS' (request_id=14c67db2-428f-4e50-9e4a-85309bb10d69, sfqid=01c94321-0000-cd06-0001-696a000460fa)
+invalid identifier 'DQ_STATUS' (request_id=fe8fc915-6350-43f8-b3dd-204394a0458f, sfqid=01c94324-0000-cceb-0001-696a0004709a)
 
 --- Sample duplicate candidates [transform] ---
 SELECT hcp_id, duplicate_hcp_id, license_number, name_a, name_b, name_similarity FROM ACADEMY_DB.CURATED.HCP_DUPLICATE_CANDIDATES ORDER BY name_similarity LIMIT 10
