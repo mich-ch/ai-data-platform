@@ -5,6 +5,9 @@
 """
 import argparse
 import logging
+import argparse
+import logging
+import os
 import uuid
 from pathlib import Path
 
@@ -47,8 +50,11 @@ def run(source: str) -> None:
         # 4) Find the bookmark: where the last successful run stopped (None = take everything)
         since = last_watermark(cur, source) if incremental else None
         # 5) Write a STARTED row in the log before doing any work
-        cur.execute("INSERT INTO ACADEMY_DB.RAW.INGEST_LOG (batch_id, source, target_table, status, watermark_from) "
-                    "VALUES (%s, %s, %s, 'STARTED', %s)", (batch_id, source, cfg["target_table"], since))
+        #    pipeline_run_id = the id of the whole pipeline run (Airflow sets it; "manual" when you run by hand)
+        pipeline_run_id = os.environ.get("PIPELINE_RUN_ID", "manual")
+        cur.execute("INSERT INTO ACADEMY_DB.RAW.INGEST_LOG (batch_id, source, target_table, status, watermark_from, "
+                    "pipeline_run_id) VALUES (%s, %s, %s, 'STARTED', %s, %s)",
+                    (batch_id, source, cfg["target_table"], since, pipeline_run_id))
         try:
             # 6) EXTRACT: pick the connector by its type, call it, and collect all the records in a list
             records = list(CONNECTORS[cfg["type"]](cfg, since))

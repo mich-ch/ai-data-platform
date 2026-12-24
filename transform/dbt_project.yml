@@ -31,6 +31,9 @@ models:
       +schema: DQ
       +materialized: incremental
       +incremental_strategy: append   # just add the new rows, never update or delete old ones
+    ops:                      # models\ops\  -> VIEWS in DQ about the pipeline itself (NEW on Day 8)
+        +schema: DQ
+        +materialized: view
 
 # 6) Seed settings (NEW on Day 7): tell dbt the exact type of 2 columns of dq_rules.csv,
 #    instead of letting it guess from the values

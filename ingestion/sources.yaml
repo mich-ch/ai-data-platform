@@ -3,6 +3,7 @@ sources:
   hcp_crm:
     type: rest_api                 # which connector to use
     base_url: http://localhost:8000
+    base_url_env: CRM_BASE_URL     # optional override; inside Docker it's http://crm-api:8000
     endpoint: /hcps
     page_size: 100
     auth_env: CRM_API_KEY          # name of the env variable holding the API key (never the key itself)

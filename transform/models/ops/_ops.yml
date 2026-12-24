@@ -1,0 +1,23 @@
+# _ops.yml - the 2 operational logs the pipeline_health view reads.
+# They are "sources" because dbt doesn't build them: Python writes INGEST_LOG, the dbt hook writes DBT_RUN_RESULTS.
+version: 2
+
+sources:
+  - name: ingest                 # 1) written by ingestion/run.py, one row per source per run
+    database: ACADEMY_DB
+    schema: RAW
+    tables:
+      - name: INGEST_LOG
+
+  - name: dbt_ops                # 2) written by the on-run-end hook (Day 7), one row per model/test per dbt command
+    database: ACADEMY_DB
+    schema: DQ
+    tables:
+      - name: DBT_RUN_RESULTS
+
+models:
+  - name: pipeline_health
+    description: "One row per Airflow pipeline run: did ingestion, dbt and DQ succeed, and where did it fail?"
+    columns:
+      - name: pipeline_run_id
+        data_tests: [unique, not_null]

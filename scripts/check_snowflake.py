@@ -100,6 +100,24 @@ CHECKS = {
          "FROM ACADEMY_DB.DQ.DBT_RUN_RESULTS WHERE status NOT IN ('success', 'pass') "
          "ORDER BY logged_at DESC LIMIT 20", "transform"),
     ],
+        8: [
+        ("Ingestion log: runs started by Airflow",
+         "SELECT pipeline_run_id, source, status, rows_loaded, started_at, LEFT(error_message, 80) AS error "
+         "FROM ACADEMY_DB.RAW.INGEST_LOG WHERE pipeline_run_id IS NOT NULL ORDER BY started_at DESC LIMIT 20"),
+        ("Pipeline health: one row per Airflow run",
+         "SELECT pipeline_run_id, pipeline_status, failed_step, LEFT(failed_where, 60) AS failed_where, "
+         "sources_run, ingest_retries, rows_loaded, dbt_nodes, dbt_failed, dbt_skipped, dbt_warned, "
+         "dq_blocked_flags, dq_warning_flags "
+         "FROM ACADEMY_DB.DQ.PIPELINE_HEALTH ORDER BY started_at DESC LIMIT 10", "transform"),
+        ("Run log: dbt commands per pipeline run",
+         "SELECT pipeline_run_id, COUNT(DISTINCT dbt_run_id) AS dbt_commands, COUNT(*) AS nodes, "
+         "COUNT_IF(status IN ('error', 'fail')) AS failed, COUNT_IF(status = 'skipped') AS skipped "
+         "FROM ACADEMY_DB.DQ.DBT_RUN_RESULTS WHERE pipeline_run_id <> 'manual' "
+         "GROUP BY 1 ORDER BY MIN(logged_at) DESC LIMIT 10", "transform"),
+        ("Objects in DQ",
+         "SELECT table_name, table_type FROM ACADEMY_DB.INFORMATION_SCHEMA.TABLES "
+         "WHERE table_schema = 'DQ' ORDER BY table_name", "transform"),
+    ],
 }
 
 

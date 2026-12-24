@@ -51,7 +51,9 @@ def extract(cfg: dict, since: str | None = None) -> Iterator[dict]:
     # 2) Attach the API key to every request; sources.yaml holds its name, .env holds its value
     session.headers["X-API-Key"] = os.environ[cfg["auth_env"]]
     # 3) Build the address: http://localhost:8000 + /hcps
-    url = cfg["base_url"].rstrip("/") + cfg["endpoint"]
+    #    If sources.yaml names a base_url_env and that variable is set (Airflow sets CRM_BASE_URL), it wins
+    base_url = os.environ.get(cfg.get("base_url_env", ""), cfg["base_url"])
+    url = base_url.rstrip("/") + cfg["endpoint"]
     # 4) Start at page 1 and continue until the API says there is no next page
     page = 1
     while page is not None:

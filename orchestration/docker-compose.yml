@@ -1,0 +1,56 @@
+# docker-compose.yml - starts the 2 boxes (containers) of our local orchestration:
+#   crm-api : the mock CRM API from Day 4 (so you don't start uvicorn by hand)
+#   airflow : Airflow in "standalone" mode (scheduler + web UI + database in one box)
+# Start:  docker compose up -d --build   (run it in repo\orchestration)
+# Stop:   docker compose down
+
+name: academy
+
+# 1) Settings both boxes share (the "&" gives them a name, "<<: *" reuses them below)
+x-common: &common
+  build:
+    context: ..                         # build from the repo root, so requirements.txt is visible
+    dockerfile: orchestration/Dockerfile
+  image: academy-airflow:1
+  env_file: ../.env                     # your Snowflake account, users, API key (never committed)
+  volumes:
+    - ..:/opt/airflow/project           # the repo, live: edit on the laptop, the box sees it at once
+    - ${USERPROFILE}/.snowflake/keys:/opt/keys-host:ro   # your private keys, read-only, outside the repo
+
+# 2) Settings that must differ inside the box (they win over the same names in .env)
+x-env: &env
+  SNOWFLAKE_PRIVATE_KEY_PATH: /home/airflow/keys/svc_ingest_key.p8       # change if your key file has another name
+  SNOWFLAKE_TRANSFORM_KEY_PATH: /home/airflow/keys/svc_transform_key.p8  # change if your key file has another name
+  CRM_BASE_URL: http://crm-api:8000      # inside Docker the API is called "crm-api", not localhost
+  DBT_PROJECT_DIR: /opt/airflow/project/transform
+  DBT_PROFILES_DIR: /opt/airflow/project/transform
+  DBT_TARGET_PATH: /home/airflow/dbt/target   # keep the box's dbt files apart from your laptop's
+  DBT_LOG_PATH: /home/airflow/dbt/logs
+
+services:
+  # 3) The mock CRM API, reachable from your browser at http://localhost:8000/docs
+  crm-api:
+    <<: *common
+    environment:
+      <<: *env
+    command: bash -c "cd /opt/airflow/project && /home/airflow/pipeline/bin/uvicorn mock_sources.crm_api:app --host 0.0.0.0 --port 8000"
+    ports:
+      - "8000:8000"
+
+  # 4) Airflow, reachable at http://localhost:8080
+  airflow:
+    <<: *common
+    environment:
+      <<: *env
+      AIRFLOW__CORE__DAGS_FOLDER: /opt/airflow/project/orchestration/dags   # where our DAG files live
+      AIRFLOW__CORE__LOAD_EXAMPLES: "false"                               # hide Airflow's ~80 demo DAGs
+      AIRFLOW__CORE__DAGS_ARE_PAUSED_AT_CREATION: "false"                 # new DAGs are switched on (ours only runs when triggered)
+      AIRFLOW__CORE__SIMPLE_AUTH_MANAGER_ALL_ADMINS: "true"               # no login page (laptop only!)
+      AIRFLOW__CORE__DEFAULT_TIMEZONE: Africa/Cairo                       # show times in your time zone
+    # Copy the keys to a private folder first: the Snowflake connector refuses a key file
+    # that other users could change, and files shared from Windows look open to everyone.
+    command: bash -c "mkdir -p /home/airflow/keys && cp /opt/keys-host/*.p8 /home/airflow/keys/ && chmod 600 /home/airflow/keys/*.p8 && exec airflow standalone"
+    ports:
+      - "8080:8080"
+    depends_on:
+      - crm-api
