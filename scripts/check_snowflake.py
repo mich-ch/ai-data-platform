@@ -118,6 +118,27 @@ CHECKS = {
          "SELECT table_name, table_type FROM ACADEMY_DB.INFORMATION_SCHEMA.TABLES "
          "WHERE table_schema = 'DQ' ORDER BY table_name", "transform"),
     ],
+        9: [
+        ("Objects in the AI schema",
+         "SELECT table_name, table_type, row_count FROM ACADEMY_DB.INFORMATION_SCHEMA.TABLES "
+         "WHERE table_schema = 'AI' ORDER BY table_name", "transform"),
+        ("AI_CLASSIFY vs the specialty code",
+         "SELECT COUNT(*) AS descriptions, COUNT_IF(ai_correct) AS correct, "
+         "ROUND(100 * COUNT_IF(ai_correct) / COUNT(*), 1) AS accuracy_pct "
+         "FROM ACADEMY_DB.AI.SPECIALTY_AI_CHECK", "transform"),
+        ("AI_CLASSIFY mistakes (if any)",
+         "SELECT description, code, expected_specialty, ai_specialty "
+         "FROM ACADEMY_DB.AI.SPECIALTY_AI_CHECK WHERE NOT ai_correct OR ai_correct IS NULL", "transform"),
+        ("Policy documents and chunks",
+         "SELECT d.doc_name, d.page_count, LENGTH(d.content) AS characters, COUNT(c.chunk_id) AS chunks "
+         "FROM ACADEMY_DB.AI.POLICY_DOCUMENTS d LEFT JOIN ACADEMY_DB.AI.POLICY_CHUNKS c USING (doc_name) "
+         "GROUP BY 1, 2, 3 ORDER BY 1", "transform"),
+        ("Cortex Search: 'doctor with no licence number?'",
+         "SELECT r.value:doc_name::string AS doc_name, LEFT(r.value:chunk::string, 160) AS passage "
+         "FROM TABLE(FLATTEN(PARSE_JSON(SNOWFLAKE.CORTEX.SEARCH_PREVIEW('ACADEMY_DB.AI.POLICY_SEARCH', "
+         "'{\"query\": \"What do we do with a doctor who has no licence number?\", "
+         "\"columns\": [\"chunk\", \"doc_name\"], \"limit\": 2}'))['results'])) r", "transform"),
+    ],
 }
 
 

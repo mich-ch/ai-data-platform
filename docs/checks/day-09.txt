@@ -1,0 +1,223 @@
+﻿Fast-track check for day 9, generated 2026-12-27T01:22:08
+
+===== Tool versions =====
+ERROR: The term 'gh' is not recognized as the name of a cmdlet, function, script file, or operable program. Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+
+===== Git status =====
+## main...origin/main
+ M requirements.txt
+ M scripts/check_snowflake.py
+?? ai/01_specialty_ai_check.sql
+?? ai/02_knowledge_base.sql
+?? ai/docs/
+?? ai/make_policy_pdfs.py
+?? ai/policies/
+?? ai/upload_policies.py
+?? infra/07_cortex_access.sql
+
+
+===== Recent commits =====
+f7e68c2 Day 8: Airflow DAG, pipeline_run_id, pipeline health view, impact and lineage
+c242cb0 Day 7: DQ rules as data, DQ history, run log, singular test
+c9a84d4 Day 6: fix dim_hco parent check
+b157163 Day 6: re-run report after dbt build
+f29795a Day 6: curated dims, links, duplicate candidates, DQ status and tests
+cecc688 Day 5: dbt project, SVC_TRANSFORM, seeds, staging models and tests
+e0c682d Remove accidental .env copy; ignore all .env variants
+30816b8 Remove accidental .env copy; ignore all .env variants
+33f7445 Day 4: REST connector, sources.yaml, ingest log, incremental loads
+21a06be Day 3: landing stage, RAW tables, file loader, DQ findings
+
+
+===== Tracked files =====
+.env.example
+.gitignore
+README.md
+ai/.gitkeep
+apps/.gitkeep
+docs/.gitkeep
+docs/checks/day-02.txt
+docs/checks/day-03.txt
+docs/checks/day-04.txt
+docs/checks/day-05.txt
+docs/checks/day-06.txt
+docs/checks/day-07.txt
+docs/checks/day-08.txt
+evaluation/.gitkeep
+infra/.gitkeep
+infra/01_warehouses.sql
+infra/02_database_schemas.sql
+infra/03_roles_grants.sql
+infra/04_service_users.sql
+infra/05_stages_tables.sql
+infra/06_ingest_log_pipeline_run_id.sql
+ingestion/.gitkeep
+ingestion/connectors/__init__.py
+ingestion/connectors/file.py
+ingestion/connectors/rest_api.py
+ingestion/load_file.py
+ingestion/raw_writer.py
+ingestion/run.py
+ingestion/snowflake_conn.py
+ingestion/sources.yaml
+mock_sources/.gitkeep
+mock_sources/crm_api.py
+mock_sources/data/_answer_key.json
+mock_sources/data/hco_orgs.csv
+mock_sources/data/hcp_crm.json
+mock_sources/generate_data.py
+orchestration/.gitkeep
+orchestration/Dockerfile
+orchestration/dags/hcp_pipeline.py
+orchestration/docker-compose.yml
+quality/.gitkeep
+quality/report_health.py
+requirements.txt
+scripts/check_day.ps1
+scripts/check_snowflake.py
+scripts/load_env.ps1
+transform/.gitkeep
+transform/dbt_project.yml
+transform/macros/dq_rules.sql
+transform/macros/generate_schema_name.sql
+transform/macros/log_run_results.sql
+transform/models/curated/_curated.yml
+transform/models/curated/dim_hco.sql
+transform/models/curated/dim_hcp.sql
+transform/models/curated/hcp_duplicate_candidates.sql
+transform/models/curated/hcp_hco.sql
+transform/models/dq/_dq.yml
+transform/models/dq/dq_results.sql
+transform/models/ops/_ops.yml
+transform/models/ops/pipeline_health.sql
+transform/models/staging/_sources.yml
+transform/models/staging/_staging.yml
+transform/models/staging/stg_hco.sql
+transform/models/staging/stg_hcp.sql
+transform/models/staging/stg_hcp_affiliations.sql
+transform/profiles.yml
+transform/seeds/country_codes.csv
+transform/seeds/dq_rules.csv
+transform/seeds/specialties.csv
+transform/tests/assert_blocked_share_below_5pct.sql
+
+
+===== Python packages =====
+agate==1.9.1
+annotated-doc==0.0.7
+annotated-types==0.8.0
+anyio==4.16.0
+attrs==26.1.0
+babel==2.19.0
+certifi==2026.11.20
+cffi==2.1.1
+charset-normalizer==3.5.3
+click==8.5.1
+colorama==0.4.6
+cryptography==51.0.1
+daff==1.4.2
+dbt-adapters==1.25.0
+dbt-common==1.39.0
+dbt-core==1.12.8
+dbt-core-experimental-parser==2.0.15
+dbt-extractor==0.6.0
+dbt-protos==1.0.658
+dbt-snowflake==1.12.6
+deepdiff==8.6.2
+fastapi==0.168.4
+fonttools==4.69.1
+fpdf2==2.9.0
+h11==0.16.0
+idna==3.22
+importlib_metadata==10.2.0
+isodate==0.7.2
+Jinja2==3.1.6
+jsonschema==4.26.0
+jsonschema-specifications==2025.9.1
+lazy-importer==0.1.0
+leather==0.4.1
+MarkupSafe==3.0.4
+mashumaro==3.17
+metricflow==0.214.0
+more-itertools==10.8.0
+msgpack==1.2.4
+networkx==3.7
+numpy==2.5.5
+opentelemetry-api==1.46.2
+orderly-set==5.5.0
+packaging==26.4
+pandas==3.1.2
+parsedatetime==2.7
+pathspec==1.0.4
+pillow==13.0.0
+pip==26.3.1
+protobuf==6.33.6
+pyarrow==26.0.1
+pycparser==3.12
+pydantic==2.14.4
+pydantic_core==2.50.5
+pyOpenSSL==26.5.1
+python-dateutil==2.9.0.post0
+python-dotenv==1.2.4
+python-slugify==9.2.1
+pytimeparse==1.1.10
+pytz==2026.6
+PyYAML==6.0.5
+RapidFuzz==3.14.7
+referencing==0.37.0
+requests==2.34.2
+rpds-py==2026.9.1
+six==1.17.0
+snowflake-connector-python==5.4.0
+snowplow-tracker==1.1.1
+sqlglot==30.41.0
+sqlparse==0.6.1
+starlette==1.11.2
+tabulate==0.10.0
+text-unidecode==1.3
+tomlkit==0.15.3
+typing_extensions==4.16.0
+typing-inspection==0.4.5
+tzdata==2026.6
+urllib3==2.8.1
+uvicorn==0.58.0
+zipp==4.1.2
+
+
+===== Snowflake checks =====
+python.exe : C:\Users\Minda\dev\ai-data-platform\.venv\Lib\site-packages\snowflake\connector\connection\_connection.py:144: 
+FutureWarning: enable_server_session_keep_alive_auto_detection was not set and defaults to True. In a future version, the default 
+will change to None. Please provide an explicit value: True = check for running async queries before logout (queries are 
+preserved); False/None = always send logout on close (async queries may be terminated by server). Logout behavior can also be 
+overridden with server_session_keep_alive. See the connection parameter docs for more info.
+At C:\Users\Minda\dev\ai-data-platform\scripts\check_day.ps1:21 char:41
++ ...  Section "Snowflake checks" { & $py scripts\check_snowflake.py $Day }
++                                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (C:\Users\Minda\... for more info.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  options = self.config.to_proto_options(
+
+--- Objects in the AI schema [transform] ---
+SELECT table_name, table_type, row_count FROM ACADEMY_DB.INFORMATION_SCHEMA.TABLES WHERE table_schema = 'AI' ORDER BY table_name
+TABLE_NAME | TABLE_TYPE | ROW_COUNT
+SPECIALTY_AI_CHECK | BASE TABLE | 47
+
+--- AI_CLASSIFY vs the specialty code [transform] ---
+SELECT COUNT(*) AS descriptions, COUNT_IF(ai_correct) AS correct, ROUND(100 * COUNT_IF(ai_correct) / COUNT(*), 1) AS accuracy_pct FROM ACADEMY_DB.AI.SPECIALTY_AI_CHECK
+DESCRIPTIONS | CORRECT | ACCURACY_PCT
+47 | 47 | 100.0
+
+--- AI_CLASSIFY mistakes (if any) [transform] ---
+SELECT description, code, expected_specialty, ai_specialty FROM ACADEMY_DB.AI.SPECIALTY_AI_CHECK WHERE NOT ai_correct OR ai_correct IS NULL
+DESCRIPTION | CODE | EXPECTED_SPECIALTY | AI_SPECIALTY
+
+--- Policy documents and chunks [transform] ---
+SELECT d.doc_name, d.page_count, LENGTH(d.content) AS characters, COUNT(c.chunk_id) AS chunks FROM ACADEMY_DB.AI.POLICY_DOCUMENTS d LEFT JOIN ACADEMY_DB.AI.POLICY_CHUNKS c USING (doc_name) GROUP BY 1, 2, 3 ORDER BY 1
+ERROR: 002003 (42S02): SQL compilation error:
+Object 'ACADEMY_DB.AI.POLICY_DOCUMENTS' does not exist or not authorized. Your primary role TRANSFORMER_ROLE or one of your secondary roles must have at least one privilege granted on TABLE ACADEMY_DB.AI.POLICY_DOCUMENTS. (request_id=018f93ee-cd8c-4327-b9ad-3092d932a004, sfqid=01c9569a-0000-ce4e-0001-696a0007b026)
+
+--- Cortex Search: 'doctor with no licence number?' [transform] ---
+SELECT r.value:doc_name::string AS doc_name, LEFT(r.value:chunk::string, 160) AS passage FROM TABLE(FLATTEN(PARSE_JSON(SNOWFLAKE.CORTEX.SEARCH_PREVIEW('ACADEMY_DB.AI.POLICY_SEARCH', '{"query": "What do we do with a doctor who has no licence number?", "columns": ["chunk", "doc_name"], "limit": 2}'))['results'])) r
+ERROR: 399118 (XX000): Query failed: error_code: 390404, message: Cortex Search Service ACADEMY_DB.AI.POLICY_SEARCH does not exist or access is not authorized for the current role. If you are using JWT authentication, the role will be the "DEFAULT_ROLE" of the current user. (request_id=11d10a09-133e-46da-a148-780639641fd6, sfqid=01c9569a-0000-ce3b-0001-696a00074fde)
+
