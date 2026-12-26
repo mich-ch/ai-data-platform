@@ -1,22 +1,14 @@
-﻿Fast-track check for day 9, generated 2026-12-27T01:22:08
+﻿Fast-track check for day 9, generated 2026-12-27T01:29:41
 
 ===== Tool versions =====
 ERROR: The term 'gh' is not recognized as the name of a cmdlet, function, script file, or operable program. Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
 
 ===== Git status =====
 ## main...origin/main
- M requirements.txt
- M scripts/check_snowflake.py
-?? ai/01_specialty_ai_check.sql
-?? ai/02_knowledge_base.sql
-?? ai/docs/
-?? ai/make_policy_pdfs.py
-?? ai/policies/
-?? ai/upload_policies.py
-?? infra/07_cortex_access.sql
 
 
 ===== Recent commits =====
+804dd8c Day 9: Cortex AI_CLASSIFY check, policy PDFs, parsing, chunking, Cortex Search
 f7e68c2 Day 8: Airflow DAG, pipeline_run_id, pipeline health view, impact and lineage
 c242cb0 Day 7: DQ rules as data, DQ history, run log, singular test
 c9a84d4 Day 6: fix dim_hco parent check
@@ -26,7 +18,6 @@ cecc688 Day 5: dbt project, SVC_TRANSFORM, seeds, staging models and tests
 e0c682d Remove accidental .env copy; ignore all .env variants
 30816b8 Remove accidental .env copy; ignore all .env variants
 33f7445 Day 4: REST connector, sources.yaml, ingest log, incremental loads
-21a06be Day 3: landing stage, RAW tables, file loader, DQ findings
 
 
 ===== Tracked files =====
@@ -34,6 +25,14 @@ e0c682d Remove accidental .env copy; ignore all .env variants
 .gitignore
 README.md
 ai/.gitkeep
+ai/01_specialty_ai_check.sql
+ai/02_knowledge_base.sql
+ai/docs/contact_consent_policy.pdf
+ai/docs/hcp_identity_policy.pdf
+ai/make_policy_pdfs.py
+ai/policies/contact_consent_policy.md
+ai/policies/hcp_identity_policy.md
+ai/upload_policies.py
 apps/.gitkeep
 docs/.gitkeep
 docs/checks/day-02.txt
@@ -43,6 +42,7 @@ docs/checks/day-05.txt
 docs/checks/day-06.txt
 docs/checks/day-07.txt
 docs/checks/day-08.txt
+docs/checks/day-09.txt
 evaluation/.gitkeep
 infra/.gitkeep
 infra/01_warehouses.sql
@@ -51,6 +51,7 @@ infra/03_roles_grants.sql
 infra/04_service_users.sql
 infra/05_stages_tables.sql
 infra/06_ingest_log_pipeline_run_id.sql
+infra/07_cortex_access.sql
 ingestion/.gitkeep
 ingestion/connectors/__init__.py
 ingestion/connectors/file.py
@@ -201,6 +202,8 @@ At C:\Users\Minda\dev\ai-data-platform\scripts\check_day.ps1:21 char:41
 --- Objects in the AI schema [transform] ---
 SELECT table_name, table_type, row_count FROM ACADEMY_DB.INFORMATION_SCHEMA.TABLES WHERE table_schema = 'AI' ORDER BY table_name
 TABLE_NAME | TABLE_TYPE | ROW_COUNT
+POLICY_CHUNKS | BASE TABLE | 8
+POLICY_DOCUMENTS | BASE TABLE | 2
 SPECIALTY_AI_CHECK | BASE TABLE | 47
 
 --- AI_CLASSIFY vs the specialty code [transform] ---
@@ -214,10 +217,21 @@ DESCRIPTION | CODE | EXPECTED_SPECIALTY | AI_SPECIALTY
 
 --- Policy documents and chunks [transform] ---
 SELECT d.doc_name, d.page_count, LENGTH(d.content) AS characters, COUNT(c.chunk_id) AS chunks FROM ACADEMY_DB.AI.POLICY_DOCUMENTS d LEFT JOIN ACADEMY_DB.AI.POLICY_CHUNKS c USING (doc_name) GROUP BY 1, 2, 3 ORDER BY 1
-ERROR: 002003 (42S02): SQL compilation error:
-Object 'ACADEMY_DB.AI.POLICY_DOCUMENTS' does not exist or not authorized. Your primary role TRANSFORMER_ROLE or one of your secondary roles must have at least one privilege granted on TABLE ACADEMY_DB.AI.POLICY_DOCUMENTS. (request_id=018f93ee-cd8c-4327-b9ad-3092d932a004, sfqid=01c9569a-0000-ce4e-0001-696a0007b026)
+DOC_NAME | PAGE_COUNT | CHARACTERS | CHUNKS
+contact_consent_policy | 1 | 2186 | 4
+hcp_identity_policy | 1 | 2526 | 4
 
 --- Cortex Search: 'doctor with no licence number?' [transform] ---
 SELECT r.value:doc_name::string AS doc_name, LEFT(r.value:chunk::string, 160) AS passage FROM TABLE(FLATTEN(PARSE_JSON(SNOWFLAKE.CORTEX.SEARCH_PREVIEW('ACADEMY_DB.AI.POLICY_SEARCH', '{"query": "What do we do with a doctor who has no licence number?", "columns": ["chunk", "doc_name"], "limit": 2}'))['results'])) r
-ERROR: 399118 (XX000): Query failed: error_code: 390404, message: Cortex Search Service ACADEMY_DB.AI.POLICY_SEARCH does not exist or access is not authorized for the current role. If you are using JWT authentication, the role will be the "DEFAULT_ROLE" of the current user. (request_id=11d10a09-133e-46da-a148-780639641fd6, sfqid=01c9569a-0000-ce3b-0001-696a00074fde)
+DOC_NAME | PASSAGE
+hcp_identity_policy | Document: hcp_identity_policy
+
+## 2. Licence number rules
+
+Every HCP record must carry a professional licence number issued by the national licensing authority.
+hcp_identity_policy | Document: hcp_identity_policy
+
+## 3. Duplicate records
+
+Two records that share the same licence number and have a name similarity of 85 or higher are duplicate 
 
