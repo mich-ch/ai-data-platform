@@ -7,3 +7,4 @@ uvicorn
 dbt-core
 dbt-snowflake
 fpdf2
+streamlit==1.69.0

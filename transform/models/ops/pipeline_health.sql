@@ -48,6 +48,7 @@ dbt as (
         count_if(status in ('error', 'fail'))                 as dbt_failed,
         count_if(status = 'skipped')                          as dbt_skipped,
         count_if(status = 'warn')                             as dbt_warned,
+        count_if(node_name = 'dim_hcp')                       as dim_hcp_logged,   -- Day 12 fix: did the curated step log at all?
         listagg(iff(status in ('error', 'fail'), node_name, null), ', ')
                                                               as failed_nodes,
         listagg(iff(status in ('error', 'fail'), left(message, 150), null), ' | ')
@@ -89,15 +90,20 @@ select
         when coalesce(ingest.sources_failed, 0) > 0 then 'FAILED'
         when coalesce(dbt.dbt_failed, 0) > 0        then 'FAILED'
         when dbt.pipeline_run_id is null            then 'INCOMPLETE'   -- ingestion ran, dbt never logged
+        when coalesce(dbt.dim_hcp_logged, 0) = 0    then 'INCOMPLETE'   -- Day 12 fix: staging logged, curated never did
         when coalesce(dbt.dbt_warned, 0) > 0        then 'WARNING'
         else 'OK'
     end                                                       as pipeline_status,
     case
         when coalesce(ingest.sources_failed, 0) > 0 then 'ingestion'
         when coalesce(dbt.dbt_failed, 0) > 0        then 'dbt'
+        when dbt.pipeline_run_id is null            then 'dbt (never logged)'
+        when coalesce(dbt.dim_hcp_logged, 0) = 0    then 'dbt curated (never logged)'
     end                                                       as failed_step,
-    coalesce(ingest.ingest_error, dbt.failed_nodes)           as failed_where,
-    coalesce(ingest.ingest_error, dbt.dbt_error)              as error_message,
+    -- Day 12 fix: Snowflake's LISTAGG over no rows gives '' (not NULL), and coalesce keeps ''.
+    -- nullif turns '' into NULL, so coalesce moves on to the dbt value.
+    coalesce(nullif(ingest.ingest_error, ''), nullif(dbt.failed_nodes, ''))  as failed_where,
+    coalesce(nullif(ingest.ingest_error, ''), nullif(dbt.dbt_error, ''))     as error_message,
     ingest.sources_run,
     ingest.sources_failed,
     ingest.ingest_retries,

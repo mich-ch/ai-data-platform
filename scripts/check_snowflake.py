@@ -165,6 +165,16 @@ CHECKS = {
          "QUALIFY eval_run_id = FIRST_VALUE(eval_run_id) OVER (ORDER BY evaluated_at DESC) "
          "ORDER BY question_id", "transform"),
     ],
+        12: [
+        ("Pipeline health: last 5 runs",
+         "SELECT pipeline_run_id, pipeline_status, failed_step, failed_where, dbt_nodes, dbt_failed, dbt_skipped "
+         "FROM ACADEMY_DB.DQ.PIPELINE_HEALTH ORDER BY started_at DESC LIMIT 5", "transform"),
+        ("Pipeline health: runs with an empty failed_where (should be 0 after the fix)",
+         "SELECT COUNT(*) AS empty_failed_where FROM ACADEMY_DB.DQ.PIPELINE_HEALTH WHERE failed_where = ''", "transform"),
+        ("App tab 2: latest DQ rule results",
+         "SELECT rule_id, severity, failed_rows, total_rows FROM ACADEMY_DB.DQ.DQ_RESULTS "
+         "QUALIFY checked_at = MAX(checked_at) OVER () ORDER BY failed_rows DESC", "transform"),
+    ],
 }
 
 

@@ -1,0 +1,249 @@
+﻿Fast-track check for day 12, generated 2026-12-27T18:32:08
+
+===== Tool versions =====
+ERROR: The term 'gh' is not recognized as the name of a cmdlet, function, script file, or operable program. Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+
+===== Git status =====
+## main...origin/main
+ M requirements.txt
+ M scripts/check_snowflake.py
+ M transform/models/ops/pipeline_health.sql
+?? apps/streamlit_app.py
+?? docs/app/
+
+
+===== Recent commits =====
+44f4316 Day 11: Cortex Agent with Analyst + Search, 10-question evaluation
+33c1fc6 Day 10: Analyst evaluation
+67613eb Day 10: semantic view HCP_ANALYTICS, Cortex Analyst, 5-question evaluation
+6044af4 Day 9: policy search
+804dd8c Day 9: Cortex AI_CLASSIFY check, policy PDFs, parsing, chunking, Cortex Search
+f7e68c2 Day 8: Airflow DAG, pipeline_run_id, pipeline health view, impact and lineage
+c242cb0 Day 7: DQ rules as data, DQ history, run log, singular test
+c9a84d4 Day 6: fix dim_hco parent check
+b157163 Day 6: re-run report after dbt build
+f29795a Day 6: curated dims, links, duplicate candidates, DQ status and tests
+
+
+===== Tracked files =====
+.env.example
+.gitignore
+README.md
+ai/.gitkeep
+ai/01_specialty_ai_check.sql
+ai/02_knowledge_base.sql
+ai/03_agent.sql
+ai/ask_agent.py
+ai/ask_analyst.py
+ai/docs/contact_consent_policy.pdf
+ai/docs/hcp_identity_policy.pdf
+ai/evaluate_agent.py
+ai/make_policy_pdfs.py
+ai/policies/contact_consent_policy.md
+ai/policies/hcp_identity_policy.md
+ai/upload_policies.py
+apps/.gitkeep
+docs/.gitkeep
+docs/checks/day-02.txt
+docs/checks/day-03.txt
+docs/checks/day-04.txt
+docs/checks/day-05.txt
+docs/checks/day-06.txt
+docs/checks/day-07.txt
+docs/checks/day-08.txt
+docs/checks/day-09.txt
+docs/checks/day-10.txt
+docs/checks/day-11.txt
+docs/day-10-evaluation.md
+docs/day-11-evaluation.md
+evaluation/.gitkeep
+evaluation/questions.yaml
+infra/.gitkeep
+infra/01_warehouses.sql
+infra/02_database_schemas.sql
+infra/03_roles_grants.sql
+infra/04_service_users.sql
+infra/05_stages_tables.sql
+infra/06_ingest_log_pipeline_run_id.sql
+infra/07_cortex_access.sql
+infra/08_semantic_access.sql
+infra/09_agent_access.sql
+ingestion/.gitkeep
+ingestion/connectors/__init__.py
+ingestion/connectors/file.py
+ingestion/connectors/rest_api.py
+ingestion/load_file.py
+ingestion/raw_writer.py
+ingestion/run.py
+ingestion/snowflake_conn.py
+ingestion/sources.yaml
+mock_sources/.gitkeep
+mock_sources/crm_api.py
+mock_sources/data/_answer_key.json
+mock_sources/data/hco_orgs.csv
+mock_sources/data/hcp_crm.json
+mock_sources/generate_data.py
+orchestration/.gitkeep
+orchestration/Dockerfile
+orchestration/dags/hcp_pipeline.py
+orchestration/docker-compose.yml
+quality/.gitkeep
+quality/report_health.py
+requirements.txt
+scripts/check_day.ps1
+scripts/check_snowflake.py
+scripts/load_env.ps1
+semantic/hcp_analytics.sql
+transform/.gitkeep
+transform/dbt_project.yml
+transform/macros/dq_rules.sql
+transform/macros/generate_schema_name.sql
+transform/macros/log_run_results.sql
+transform/models/curated/_curated.yml
+transform/models/curated/dim_hco.sql
+transform/models/curated/dim_hcp.sql
+transform/models/curated/hcp_duplicate_candidates.sql
+transform/models/curated/hcp_hco.sql
+transform/models/dq/_dq.yml
+transform/models/dq/dq_results.sql
+transform/models/ops/_ops.yml
+transform/models/ops/pipeline_health.sql
+transform/models/staging/_sources.yml
+transform/models/staging/_staging.yml
+transform/models/staging/stg_hco.sql
+transform/models/staging/stg_hcp.sql
+transform/models/staging/stg_hcp_affiliations.sql
+transform/profiles.yml
+transform/seeds/country_codes.csv
+transform/seeds/dq_rules.csv
+transform/seeds/specialties.csv
+transform/tests/assert_blocked_share_below_5pct.sql
+
+
+===== Python packages =====
+agate==1.9.1
+altair==6.4.0
+annotated-doc==0.0.7
+annotated-types==0.8.0
+anyio==4.16.0
+attrs==26.1.0
+babel==2.19.0
+certifi==2026.11.20
+cffi==2.1.1
+charset-normalizer==3.5.3
+click==8.5.1
+colorama==0.4.6
+cryptography==51.0.1
+daff==1.4.2
+dbt-adapters==1.25.0
+dbt-common==1.39.0
+dbt-core==1.12.8
+dbt-core-experimental-parser==2.0.15
+dbt-extractor==0.6.0
+dbt-protos==1.0.658
+dbt-snowflake==1.12.6
+deepdiff==8.6.2
+fastapi==0.168.4
+fonttools==4.69.1
+fpdf2==2.9.0
+h11==0.16.0
+idna==3.22
+importlib_metadata==10.2.0
+isodate==0.7.2
+itsdangerous==2.2.0
+Jinja2==3.1.6
+jsonschema==4.26.0
+jsonschema-specifications==2025.9.1
+lazy-importer==0.1.0
+leather==0.4.1
+MarkupSafe==3.0.4
+mashumaro==3.17
+metricflow==0.214.0
+more-itertools==10.8.0
+msgpack==1.2.4
+narwhals==2.31.0
+networkx==3.7
+numpy==2.5.5
+opentelemetry-api==1.46.2
+orderly-set==5.5.0
+packaging==26.4
+pandas==3.1.2
+parsedatetime==2.7
+pathspec==1.0.4
+pillow==13.0.0
+pip==26.3.1
+protobuf==6.33.6
+pyarrow==26.0.1
+pycparser==3.12
+pydantic==2.14.4
+pydantic_core==2.50.5
+pydeck==0.9.4
+pyOpenSSL==26.5.1
+python-dateutil==2.9.0.post0
+python-dotenv==1.2.4
+python-multipart==0.0.37
+python-slugify==9.2.1
+pytimeparse==1.1.10
+pytz==2026.6
+PyYAML==6.0.5
+RapidFuzz==3.14.7
+referencing==0.37.0
+requests==2.34.2
+rpds-py==2026.9.1
+six==1.17.0
+snowflake-connector-python==5.4.0
+snowplow-tracker==1.1.1
+sqlglot==30.41.0
+sqlparse==0.6.1
+starlette==1.11.2
+streamlit==1.69.0
+tabulate==0.10.0
+text-unidecode==1.3
+tomlkit==0.15.3
+typing_extensions==4.16.0
+typing-inspection==0.4.5
+tzdata==2026.6
+urllib3==2.8.1
+uvicorn==0.58.0
+watchdog==7.1.1
+websockets==17.4
+zipp==4.1.2
+
+
+===== Snowflake checks =====
+python.exe : C:\Users\Minda\dev\ai-data-platform\.venv\Lib\site-packages\snowflake\connector\connection\_connection.py:144: 
+FutureWarning: enable_server_session_keep_alive_auto_detection was not set and defaults to True. In a future version, the default 
+will change to None. Please provide an explicit value: True = check for running async queries before logout (queries are 
+preserved); False/None = always send logout on close (async queries may be terminated by server). Logout behavior can also be 
+overridden with server_session_keep_alive. See the connection parameter docs for more info.
+At C:\Users\Minda\dev\ai-data-platform\scripts\check_day.ps1:21 char:41
++ ...  Section "Snowflake checks" { & $py scripts\check_snowflake.py $Day }
++                                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (C:\Users\Minda\... for more info.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  options = self.config.to_proto_options(
+
+--- Pipeline health: last 5 runs [transform] ---
+SELECT pipeline_run_id, pipeline_status, failed_step, failed_where, dbt_nodes, dbt_failed, dbt_skipped FROM ACADEMY_DB.DQ.PIPELINE_HEALTH ORDER BY started_at DESC LIMIT 5
+PIPELINE_RUN_ID | PIPELINE_STATUS | FAILED_STEP | FAILED_WHERE | DBT_NODES | DBT_FAILED | DBT_SKIPPED
+manual__2026-12-24T17:09:33.317673+00:00 | OK | None | None | 29 | 0 | 0
+manual__2026-12-24T17:03:06.937990+00:00 | OK | None | None | 29 | 0 | 0
+manual__2026-12-24T16:44:58.787846+00:00 | OK | None | None | 26 | 0 | 0
+manual__2026-12-24T16:23:01.104396+00:00 | INCOMPLETE | dbt (never logged) | None | None | None | None
+
+--- Pipeline health: runs with an empty failed_where (should be 0 after the fix) [transform] ---
+SELECT COUNT(*) AS empty_failed_where FROM ACADEMY_DB.DQ.PIPELINE_HEALTH WHERE failed_where = ''
+EMPTY_FAILED_WHERE
+0
+
+--- App tab 2: latest DQ rule results [transform] ---
+SELECT rule_id, severity, failed_rows, total_rows FROM ACADEMY_DB.DQ.DQ_RESULTS QUALIFY checked_at = MAX(checked_at) OVER () ORDER BY failed_rows DESC
+RULE_ID | SEVERITY | FAILED_ROWS | TOTAL_ROWS
+missing_specialty | WARNING | 57 | 1027
+missing_license | BLOCKED | 38 | 1027
+missing_email | WARNING | 31 | 1027
+missing_city | WARNING | 23 | 1027
+invalid_email | WARNING | 21 | 1027
+invalid_phone | WARNING | 15 | 1027
+
