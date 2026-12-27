@@ -152,6 +152,19 @@ CHECKS = {
          "SELECT hco_name, AGG(affiliated_doctor_count) AS doctors FROM ACADEMY_DB.SEMANTIC.HCP_ANALYTICS "
          "WHERE is_current_affiliation GROUP BY hco_name ORDER BY doctors DESC LIMIT 5", "transform"),
     ],
+        11: [
+        ("Agents",
+         "SHOW AGENTS IN SCHEMA ACADEMY_DB.AI", "transform"),
+        ("Agent evaluation: score per run",
+         "SELECT eval_run_id, MIN(evaluated_at)::string AS run_at, COUNT(*) AS questions, "
+         "COUNT_IF(passed) AS passed FROM ACADEMY_DB.AI.AGENT_EVAL_RESULTS "
+         "GROUP BY eval_run_id ORDER BY run_at", "transform"),
+        ("Agent evaluation: latest run, per question",
+         "SELECT question_id, category, passed, answer_ok, tools_ok, tools_used, LEFT(answer, 120) AS answer "
+         "FROM ACADEMY_DB.AI.AGENT_EVAL_RESULTS "
+         "QUALIFY eval_run_id = FIRST_VALUE(eval_run_id) OVER (ORDER BY evaluated_at DESC) "
+         "ORDER BY question_id", "transform"),
+    ],
 }
 
 

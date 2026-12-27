@@ -21,3 +21,5 @@ orchestration/logs/
 # OS / editor
 .DS_Store
 Thumbs.db
+
+agent_runs/

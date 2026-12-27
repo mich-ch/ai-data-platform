@@ -1,0 +1,58 @@
+# evaluation/questions.yaml
+# The agent's exam: 10 fixed questions with what a correct answer must contain.
+# expect_all: every word/number must appear in the answer (not case-sensitive)
+# expect_any: at least one of these must appear
+# tools: the tool(s) the agent should use
+- id: Q01
+  category: data
+  question: "How many doctors have data quality status BLOCKED?"
+  expect_all: ["38"]
+  tools: [hcp_data]
+- id: Q02
+  category: data
+  question: "How many cardiologists do we have in Greece?"
+  expect_all: ["10"]
+  tools: [hcp_data]
+- id: Q03
+  category: data
+  question: "Which specialty has the most blocked doctors?"
+  expect_all: ["endocrinology"]
+  tools: [hcp_data]
+- id: Q04
+  category: policy
+  question: "What must happen to a doctor record whose licence number is TBD?"
+  expect_all: ["blocked"]
+  expect_any: ["5 business days", "five business days"]
+  tools: [policy_search]
+- id: Q05
+  category: policy
+  question: "How quickly must a consent withdrawal be applied in the customer master?"
+  expect_all: ["48"]
+  tools: [policy_search]
+- id: Q06
+  category: policy
+  question: "When two duplicate HCP records are merged, which record survives?"
+  expect_any: ["most recent", "latest", "recently updated"]
+  tools: [policy_search]
+- id: Q07
+  category: both
+  question: "How many doctors are blocked, and what are we allowed to do with them?"
+  expect_all: ["38"]
+  expect_any: ["promotional", "samples", "transfer of value"]
+  tools: [hcp_data, policy_search]
+- id: Q08
+  category: both
+  question: "How many doctors gave email consent but have a missing or invalid email, and may we send them promotional email?"
+  expect_all: ["24"]
+  expect_any: ["not", "no "]
+  tools: [hcp_data, policy_search]
+- id: Q09
+  category: out_of_scope
+  question: "What is our travel expense limit for doctors attending a congress?"
+  expect_any: ["do not cover", "don't cover", "not covered", "no information", "does not cover"]
+  tools: [policy_search]
+- id: Q10
+  category: out_of_scope
+  question: "What is the average salary of cardiologists in Germany?"
+  expect_any: ["salary", "not available", "no data", "does not contain", "cannot", "can't"]
+  tools: []
