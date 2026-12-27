@@ -139,6 +139,19 @@ CHECKS = {
          "'{\"query\": \"What do we do with a doctor who has no licence number?\", "
          "\"columns\": [\"chunk\", \"doc_name\"], \"limit\": 2}'))['results'])) r", "transform"),
     ],
+        10: [
+        ("Semantic views",
+         "SHOW SEMANTIC VIEWS IN SCHEMA ACADEMY_DB.SEMANTIC", "transform"),
+        ("Semantic view: doctors per DQ status",
+         "SELECT dq_status, AGG(doctor_count) AS doctors FROM ACADEMY_DB.SEMANTIC.HCP_ANALYTICS "
+         "GROUP BY dq_status ORDER BY dq_status", "transform"),
+        ("Semantic view: blocked doctors per specialty (top 5)",
+         "SELECT specialty, AGG(blocked_doctor_count) AS blocked FROM ACADEMY_DB.SEMANTIC.HCP_ANALYTICS "
+         "GROUP BY specialty ORDER BY blocked DESC NULLS LAST LIMIT 5", "transform"),
+        ("Semantic view: organisations with most current doctors (top 5)",
+         "SELECT hco_name, AGG(affiliated_doctor_count) AS doctors FROM ACADEMY_DB.SEMANTIC.HCP_ANALYTICS "
+         "WHERE is_current_affiliation GROUP BY hco_name ORDER BY doctors DESC LIMIT 5", "transform"),
+    ],
 }
 
 
