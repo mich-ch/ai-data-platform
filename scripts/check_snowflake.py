@@ -175,6 +175,29 @@ CHECKS = {
          "SELECT rule_id, severity, failed_rows, total_rows FROM ACADEMY_DB.DQ.DQ_RESULTS "
          "QUALIFY checked_at = MAX(checked_at) OVER () ORDER BY failed_rows DESC", "transform"),
     ],
+        13: [
+        ("Clean run fingerprint: rows per dbt object (compare with the numbers before the clean run)",
+         "SELECT 'STAGING.STG_HCP' AS object, COUNT(*) AS row_count FROM ACADEMY_DB.STAGING.STG_HCP "
+         "UNION ALL SELECT 'STAGING.STG_HCP_AFFILIATIONS', COUNT(*) FROM ACADEMY_DB.STAGING.STG_HCP_AFFILIATIONS "
+         "UNION ALL SELECT 'STAGING.STG_HCO', COUNT(*) FROM ACADEMY_DB.STAGING.STG_HCO "
+         "UNION ALL SELECT 'CURATED.DIM_HCP', COUNT(*) FROM ACADEMY_DB.CURATED.DIM_HCP "
+         "UNION ALL SELECT 'CURATED.DIM_HCO', COUNT(*) FROM ACADEMY_DB.CURATED.DIM_HCO "
+         "UNION ALL SELECT 'CURATED.HCP_HCO', COUNT(*) FROM ACADEMY_DB.CURATED.HCP_HCO "
+         "UNION ALL SELECT 'CURATED.HCP_DUPLICATE_CANDIDATES', COUNT(*) FROM ACADEMY_DB.CURATED.HCP_DUPLICATE_CANDIDATES "
+         "UNION ALL SELECT 'DIM_HCP status ' || dq_status, COUNT(*) FROM ACADEMY_DB.CURATED.DIM_HCP GROUP BY dq_status "
+         "ORDER BY object", "transform"),
+        ("Objects created by the clean run (dbt objects should show today's date)",
+         "SELECT table_schema, table_name, table_type, created::date AS created_on "
+         "FROM ACADEMY_DB.INFORMATION_SCHEMA.TABLES "
+         "WHERE table_schema IN ('STAGING', 'CURATED') OR table_name = 'PIPELINE_HEALTH' "
+         "ORDER BY table_schema, table_name", "transform"),
+        ("Pipeline health: last 3 runs",
+         "SELECT pipeline_run_id, pipeline_status, failed_step, dbt_nodes, dbt_failed, rows_loaded "
+         "FROM ACADEMY_DB.DQ.PIPELINE_HEALTH ORDER BY started_at DESC LIMIT 3", "transform"),
+        ("Agent evaluation: score per run (the clean run adds one)",
+         "SELECT eval_run_id, MIN(evaluated_at)::string AS run_at, COUNT_IF(passed) AS passed, COUNT(*) AS questions "
+         "FROM ACADEMY_DB.AI.AGENT_EVAL_RESULTS GROUP BY eval_run_id ORDER BY run_at", "transform"),
+    ],
 }
 
 
