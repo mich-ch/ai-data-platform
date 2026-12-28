@@ -198,6 +198,21 @@ CHECKS = {
          "SELECT eval_run_id, MIN(evaluated_at)::string AS run_at, COUNT_IF(passed) AS passed, COUNT(*) AS questions "
          "FROM ACADEMY_DB.AI.AGENT_EVAL_RESULTS GROUP BY eval_run_id ORDER BY run_at", "transform"),
     ],
+            # Day 14: the failure demo (a FAILED run that recovered), and the state the demo shows
+        14: [
+        ("Pipeline health: last 5 runs (the failure demo run should be OK after the recovery)",
+         "SELECT pipeline_run_id, pipeline_status, failed_step, failed_where, dbt_failed, dbt_skipped "
+         "FROM ACADEMY_DB.DQ.PIPELINE_HEALTH ORDER BY started_at DESC LIMIT 5", "transform"),
+        ("Failure demo in the run log: dim_hco attempts in the newest run (expect an error, then a success)",
+         "SELECT node_name, status, LEFT(message, 80) AS message, logged_at::string AS logged_at "
+         "FROM ACADEMY_DB.DQ.DBT_RUN_RESULTS "
+         "WHERE node_name = 'dim_hco' AND pipeline_run_id = "
+         "(SELECT pipeline_run_id FROM ACADEMY_DB.DQ.PIPELINE_HEALTH ORDER BY started_at DESC LIMIT 1) "
+         "ORDER BY logged_at", "transform"),
+        ("Demo numbers: doctors per DQ status through the semantic view",
+         "SELECT dq_status, AGG(doctor_count) AS doctors FROM ACADEMY_DB.SEMANTIC.HCP_ANALYTICS "
+         "GROUP BY dq_status ORDER BY doctors DESC", "transform"),
+        ],
 }
 
 
